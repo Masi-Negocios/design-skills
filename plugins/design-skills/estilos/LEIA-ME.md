@@ -19,17 +19,15 @@ Em vídeo, `caminho` diz por onde o estilo sai: `after`, `claude` ou os dois.
 
 ## Prévia
 
-Só modelo tem amostra, e de duas origens:
-
-- **molde neutro** (`filme-pagina`): o exemplo do pacote, renderizado pelo molde;
-- **filme do autor** (`reels-fala`, `colagem-papel`, `motion-produto`): um trecho curto (3 a 7 s, sem áudio) cortado onde
-  não aparece a marca do cliente, nem nome de empresa, nem rosto de quem não é do estúdio.
+Só modelo tem amostra, e ela vem sempre de um vídeo do autor: um trecho curto (3 a 8 s, sem áudio) cortado onde não
+aparece a marca do cliente, nem nome de empresa, nem rosto de quem não é do estúdio. O filme tipográfico tem o mesmo
+trecho nos dois caminhos (`filme-pagina` em página, `filme-after` no After), para comparar.
 
 Referência de terceiros não tem imagem nem vídeo aqui: só o nome, a análise e o link. A legenda diz sempre o que a
 pessoa está vendo.
 
-Para regravar a do filme tipográfico: dentro de uma oficina instalada, `cd moldes/filme-pagina && node render.mjs`, e
-depois reduza para 960 px (`ffmpeg -i saida/filme-mudo.mp4 -an -vf scale=960:-2 -crf 27 previas/filme-pagina.mp4`).
+Para trocar uma amostra: corte o trecho com o `ffmpeg` (`-an`, 854 px de largura no deitado, `-crf 29`), salve com o
+mesmo nome em `previas/`, ajuste a `legenda` no catálogo e rode `python3 scripts/gerar.py`.
 
 ## O que é de quem usa
 

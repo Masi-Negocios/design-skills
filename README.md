@@ -72,8 +72,9 @@ em diante ele já sabe, e "trocar o estilo" muda.
 | o que sai | o projeto `.aep` nasce de um script e fica aberto para você mexer: câmera 3D, foco de lente, colagem em camadas, os seus plugins | o Claude monta e renderiza sozinho: reels com legenda, texto, box e som; filme de motion tipográfico com desfoque de movimento de verdade |
 | limite | leva mais tempo e depende do After aberto | o resultado sai um pouco diferente: mais gráfico, sem lente e sem os efeitos de plugin |
 
-O catálogo é `plugins/design-skills/estilos/estilos.json`. Quatro modelos de vídeo têm amostra (trechos curtos de
-vídeos do autor, sem a marca do cliente), que o Claude abre no seu computador se você pedir; o do After ainda não tem.
+O catálogo é `plugins/design-skills/estilos/estilos.json`. Os cinco modelos de vídeo têm amostra (trechos curtos de
+vídeos do autor, sem a marca do cliente), que o Claude abre no seu computador se você pedir. O filme tipográfico aparece
+nos dois jeitos, em página e no After, para comparar.
 As referências de terceiros aparecem só como nome, análise e link.
 
 ## Como o pacote aprende com você

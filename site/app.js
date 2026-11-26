@@ -68,7 +68,8 @@ for (const m of comAmostra) {
   v.src = m.previa.video; if (m.previa.imagem) v.poster = m.previa.imagem;
   v.controls = true; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata";
   v.setAttribute("aria-label", "Prévia: " + m.nome);
-  v.addEventListener("loadedmetadata", () => { if (v.videoHeight > v.videoWidth) midia.classList.add("em-pe"); });
+  // amostra que não é 16:9 aparece inteira (a legenda do reels mora na faixa de baixo), nunca cortada
+  v.addEventListener("loadedmetadata", () => { if (Math.abs(v.videoWidth / v.videoHeight - 16 / 9) > 0.05) midia.classList.add("em-pe"); });
   midia.append(v);
   const txt = el("div", "amostra-texto"), tags = el("p", "via-tags");
   (m.caminho || []).forEach((c) => tags.append(etiqueta(c)));

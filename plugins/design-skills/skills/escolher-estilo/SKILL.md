@@ -67,7 +67,7 @@ Qual referência você gostaria de usar? Se preferir, mande a sua (link, print o
 E me diga: qual é o tom? A marca tem um padrão (manual, site, peças)? Que cor você quer? Tem paleta para enviar ou quer escolher uma?
 ```
 
-Modelo do pacote que tem amostra: ofereça abrir (`amostra <id>` abre o arquivo no computador dela). O chat não mostra
+Os cinco modelos de vídeo têm amostra (trechos curtos de vídeos do autor). Modelo do pacote que tem amostra: ofereça abrir (`amostra <id>` abre o arquivo no computador dela). O chat não mostra
 vídeo; o link e a amostra são o jeito de ela ver.
 
 ## Os dois jeitos de fazer vídeo

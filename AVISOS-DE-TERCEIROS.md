@@ -26,6 +26,5 @@ vídeos, imagens ou sites vem no pacote: o catálogo traz só o nome, a análise
 o original, que pertence a quem publicou e pode sair do ar. O mesmo vale para o que o Claude busca na internet na hora
 do pedido: ele mostra o link, não copia o material.
 
-Os trechos em `plugins/design-skills/estilos/previas/` (`reels-fala`, `colagem-papel` e `motion-produto`) são de vídeos
-do autor do pacote, cortados onde a marca do cliente não aparece. `filme-pagina` é o exemplo do pacote, renderizado
-pelo molde.
+Os trechos em `plugins/design-skills/estilos/previas/` são todos de vídeos do autor do pacote, cortados onde a marca do
+cliente não aparece.

@@ -40,7 +40,7 @@
       "manual": "<plugin>/skills/editar-video/references/reels.md",
       "molde": "<oficina>/src/v4 (peças em <oficina>/KIT.md)",
       "paleta": "motor-neutro",
-      "previa": {"imagem": "previas/reels-fala.jpg", "video": "previas/reels-fala.mp4", "legenda": "Trecho de 4 s de um reels do autor, editado só com o Claude."}
+      "previa": {"imagem": "previas/reels-fala.jpg", "video": "previas/reels-fala.mp4", "legenda": "Trecho de 3 s de um reels do autor, montado no After Effects (faixa central do vídeo em pé)."}
     },
     {
       "id": "filme-pagina",
@@ -50,11 +50,11 @@
       "nome": "Filme de motion tipográfico",
       "resumo": "Tipografia grande, chips e formas chapadas num mundo só. A câmera viaja com o pico em cima da batida, corta pico com pico e entra no elemento.",
       "quando": "Manifesto, anúncio animado, abertura ou vinheta sem pessoa, quando não há After ou a pressa é grande.",
-      "diferenca": "É o filme que o Claude faz sozinho. O mesmo exemplo existe montado no After (modelo ao lado) para você comparar.",
+      "diferenca": "É o filme que o Claude faz sozinho. A amostra do modelo ao lado mostra o mesmo trecho montado no After, para você comparar.",
       "manual": "<plugin>/skills/editar-video/references/filme-motion.md",
       "molde": "<oficina>/moldes/filme-pagina",
       "paleta": "molde-filme",
-      "previa": {"imagem": "previas/filme-pagina.jpg", "video": "previas/filme-pagina.mp4", "legenda": "Exemplo que vem no pacote, 11 s, renderizado pelo molde sem After."}
+      "previa": {"imagem": "previas/filme-pagina.jpg", "video": "previas/filme-pagina.mp4", "legenda": "Trecho de 8 s de um filme do autor feito em página, só com o Claude. A marca do cliente não aparece."}
     },
     {
       "id": "filme-after",
@@ -62,12 +62,13 @@
       "tipo": "modelo",
       "caminho": ["after"],
       "nome": "Filme de motion no After, por script",
-      "resumo": "O mesmo exemplo de 11 s nasce como projeto .aep: câmera de dois nulos com curva em toda chave, textos nativos, pronto para receber os seus efeitos.",
+      "resumo": "O filme nasce como projeto .aep: câmera de dois nulos com curva em toda chave, textos nativos, pronto para receber os seus efeitos. O molde traz um exemplo de 11 s para começar.",
       "quando": "Filme de marca ou produto em que o acabamento importa e você quer o projeto aberto para ajustar à mão.",
-      "diferenca": "Mesmo roteiro e mesma câmera do filme em página, com lente, desfoque e efeitos do After.",
+      "diferenca": "Mesmo roteiro e mesma câmera do filme em página, com lente, desfoque e efeitos do After. Em filme tipográfico chapado a diferença entre os dois caminhos é pequena; ela cresce quando entram lente, luz e colagem.",
       "manual": "<plugin>/skills/editar-video/references/after.md",
       "molde": "<oficina>/moldes/after",
-      "paleta": "molde-filme"
+      "paleta": "molde-filme",
+      "previa": {"imagem": "previas/filme-after.jpg", "video": "previas/filme-after.mp4", "legenda": "O mesmo trecho do mesmo filme, montado no After Effects por script."}
     },
     {
       "id": "colagem-papel",

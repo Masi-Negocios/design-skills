@@ -31,7 +31,7 @@ export const MODELOS = [
     "previa": {
       "imagem": "previas/reels-fala.jpg",
       "video": "previas/reels-fala.mp4",
-      "legenda": "Trecho de 4 s de um reels do autor, editado só com o Claude."
+      "legenda": "Trecho de 3 s de um reels do autor, montado no After Effects (faixa central do vídeo em pé)."
     }
   },
   {
@@ -46,18 +46,23 @@ export const MODELOS = [
     "previa": {
       "imagem": "previas/filme-pagina.jpg",
       "video": "previas/filme-pagina.mp4",
-      "legenda": "Exemplo que vem no pacote, 11 s, renderizado pelo molde sem After."
+      "legenda": "Trecho de 8 s de um filme do autor feito em página, só com o Claude. A marca do cliente não aparece."
     }
   },
   {
     "id": "filme-after",
     "area": "video",
     "nome": "Filme de motion no After, por script",
-    "resumo": "O mesmo exemplo de 11 s nasce como projeto .aep: câmera de dois nulos com curva em toda chave, textos nativos, pronto para receber os seus efeitos.",
+    "resumo": "O filme nasce como projeto .aep: câmera de dois nulos com curva em toda chave, textos nativos, pronto para receber os seus efeitos. O molde traz um exemplo de 11 s para começar.",
     "quando": "Filme de marca ou produto em que o acabamento importa e você quer o projeto aberto para ajustar à mão.",
     "caminho": [
       "after"
-    ]
+    ],
+    "previa": {
+      "imagem": "previas/filme-after.jpg",
+      "video": "previas/filme-after.mp4",
+      "legenda": "O mesmo trecho do mesmo filme, montado no After Effects por script."
+    }
   },
   {
     "id": "colagem-papel",

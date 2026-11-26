@@ -5,7 +5,7 @@ description: Confirma que as Design Skills estão instaladas e mostra o que vem 
 
 Responda em português, em tom direto e acolhedor:
 
-1. Confirme: "As Design Skills estão instaladas e funcionando (versão 1.1.0), com 13 skills e 18 agentes." Esse número já desconta esta skill de boas-vindas: não reconte as pastas nem corrija o total.
+1. Confirme: "As Design Skills estão instaladas e funcionando (versão 1.1.1), com 13 skills e 18 agentes." Esse número já desconta esta skill de boas-vindas: não reconte as pastas nem corrija o total.
 2. Liste as skills por área, uma linha cada:
    **Começar**
    - **Configurar o estúdio**: Prepara as suas pastas (marcas, leis, acervo) e instala a oficina de vídeo com tudo o que ela precisa. (só no Claude Code)
