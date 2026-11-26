@@ -1,0 +1,14 @@
+{
+  "name": "design-skills",
+  "description": "Design Skills: o estúdio de design e de vídeo para o Claude Code",
+  "owner": {
+    "name": "Masi Negócios"
+  },
+  "plugins": [
+    {
+      "name": "design-skills",
+      "source": "./plugins/design-skills",
+      "description": "Skills, agentes e oficinas de design e de edição de vídeo para o Claude Code"
+    }
+  ]
+}

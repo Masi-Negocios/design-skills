@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparar · referência × cópia</title>
+<style>
+:root { --fundo: #0e0e0f; --papel: #ececea; --apagado: #8a8a86; --linha: #2a2a2c; --marca: #3fd0ff; --quente: #ff9a5a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--fundo); color: var(--papel); font: 500 13px/1.4 ui-sans-serif, system-ui, -apple-system, sans-serif;
+  display: grid; grid-template-rows: auto 1fr auto auto; grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+header { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; padding: 12px 16px 10px; border-bottom: 1px solid var(--linha); }
+header b { font-weight: 700; }
+.hud { font-variant-numeric: tabular-nums; color: var(--apagado); }
+.hud em { font-style: normal; color: var(--papel); }
+.aviso { color: var(--quente); }
+#area { position: relative; min-height: 0; min-width: 0; overflow: hidden; display: grid; place-items: center; padding: 12px 16px; }
+#palco { position: relative; display: flex; gap: 12px; isolation: isolate; }
+#palco.empilhado { flex-direction: column; }
+.caixa { position: relative; overflow: hidden; background: #000; }
+.caixa .zoom { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.caixa video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block; }
+.rot { position: absolute; left: 8px; top: 8px; z-index: 2; padding: 3px 7px; border-radius: 4px; background: #000000b0;
+  font: 700 11px ui-monospace, monospace; color: var(--papel); pointer-events: none; }
+/* modos por cima: a cópia mora em cima da referência, do mesmo tamanho */
+#palco.sobre #cx-cop { position: absolute; left: 0; top: 0; }
+/* diferença por canvas: mix-blend-mode em <video> não blenda no Chrome com GPU (movimento.md, 22/09) */
+#palco.dif #cx-cop { visibility: hidden; }
+#dif { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+#palco.dif #dif { display: block; }
+#palco.cebola #cx-cop { opacity: .5; }
+#palco.sobre #cx-cop .rot { display: none; }
+#cortina { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--marca); z-index: 3; pointer-events: none; display: none; }
+#palco.cortina #cortina { display: block; }
+/* cenas e diferença */
+#tira { position: relative; height: 64px; margin: 0 16px; cursor: pointer; user-select: none; }
+#tira .cn { position: absolute; top: 0; height: 26px; border-radius: 3px; background: #1e1e20; border: 1px solid var(--linha);
+  font: 700 10px/24px ui-monospace, monospace; color: var(--apagado); padding: 0 5px; overflow: hidden; white-space: nowrap; }
+#tira .cn.agora { border-color: var(--marca); color: var(--papel); background: #12303a; }
+#tira .cn.laco { box-shadow: inset 0 -3px 0 var(--marca); }
+#tira svg { position: absolute; left: 0; top: 30px; width: 100%; height: 34px; overflow: visible; }
+#tira .agulha { position: absolute; top: -4px; bottom: 0; width: 2px; margin-left: -1px; background: var(--papel); pointer-events: none; }
+footer { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 16px 14px; }
+button { font: 600 12px ui-sans-serif, system-ui, sans-serif; color: var(--papel); background: #1e1e20; border: 1px solid var(--linha);
+  border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+button.on { border-color: var(--marca); background: #12303a; }
+button svg { display: block; fill: currentColor; }
+.grupo { display: flex; gap: 4px; }
+.chave { color: var(--apagado); font-size: 11px; margin-left: auto; max-width: 70ch; }
+@media (max-width: 760px) { .chave { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div><b id="titulo">…</b></div>
+  <div class="hud" id="hud"></div>
+  <div class="aviso" id="aviso"></div>
+</header>
+<div id="area">
+  <div id="palco">
+    <div class="caixa" id="cx-ref"><div class="zoom"><video id="vref" muted playsinline preload="auto"></video><canvas id="dif"></canvas></div><span class="rot" id="rot-ref">referência</span></div>
+    <div class="caixa" id="cx-cop"><div class="zoom"><video id="vcop" muted playsinline preload="auto"></video></div><span class="rot" id="rot-cop">cópia</span></div>
+    <div id="cortina"></div>
+  </div>
+</div>
+<div id="tira"><svg id="curva" preserveAspectRatio="none"></svg><div class="agulha" id="agulha"></div></div>
+<footer>
+  <button id="b-tocar" aria-label="tocar"><svg viewBox="0 0 20 20" width="14" height="14"><path id="ic" d="M6.5 4.2v11.6L16 10z"/></svg></button>
+  <div class="grupo" id="g-modo">
+    <button data-modo="lado">lado a lado</button><button data-modo="dif">diferença</button><button data-modo="cebola">cebola</button><button data-modo="cortina">cortina</button>
+  </div>
+  <div class="grupo" id="g-vel"><button data-vel="0.1">0,1×</button><button data-vel="0.25">0,25×</button><button data-vel="0.5">0,5×</button><button data-vel="1">1×</button></div>
+  <button id="b-laco">laço na cena</button>
+  <button id="b-zoom">lupa 1×</button>
+  <button id="b-som">mudo</button>
+  <div class="chave">espaço toca · ←/→ quadro (shift: 10) · ↑/↓ cena · 1–4 modo · v empilha · , . desloca a cópia 1 quadro · z lupa (segue o mouse) · l laço · s som</div>
+</footer>
+<script>
+const $ = (s) => document.querySelector(s);
+const vref = $('#vref'), vcop = $('#vcop'), palco = $('#palco'), tira = $('#tira');
+const P = new URLSearchParams(location.search);
+const E = { modo: P.get('modo') || 'lado', vel: +(P.get('vel') || 1), z: +(P.get('z') || 1), desloc: +(P.get('desloc') || 0), laco: false, som: 0, empilhado: null, fx: 0.5, fy: 0.5, cortina: 0.5 };
+let I, temCopia = false, cenaAtual = 0, dif = [];
+
+const fpsR = () => I.ref.fps, fpsC = () => (I.copia ? I.copia.fps : I.ref.fps);
+const quadro = (t, fps) => Math.floor(t * fps + 1e-3) + 1;            // quadro 1 = o primeiro
+const tempoDo = (q, fps) => (q - 1 + 0.5) / fps;                       // meio do quadro
+const cenaEm = (t) => Math.max(0, I.cenas.findIndex((c) => t >= c.a && t < c.b) === -1 ? I.cenas.length - 1 : I.cenas.findIndex((c) => t >= c.a && t < c.b));
+
+fetch('/info').then((r) => r.json()).then((info) => {
+  I = info; temCopia = !!I.copia;
+  if (!P.has('desloc')) E.desloc = I.desloc || 0;
+  $('#titulo').textContent = temCopia ? `${I.ref.nome}  ×  ${I.copia.nome}` : I.ref.nome;
+  document.title = (temCopia ? 'Comparar · ' : 'Dissecar · ') + I.ref.nome;
+  const av = [];
+  if (temCopia && Math.abs(I.copia.w / I.copia.h - I.ref.w / I.ref.h) > 0.01) av.push('proporções diferentes: a cópia vai esticada');
+  if (temCopia && Math.abs(I.copia.fps - I.ref.fps) > 0.01) av.push(`fps diferente (${I.ref.fps} × ${I.copia.fps})`);
+  $('#aviso').textContent = av.join(' · ');
+  vref.src = '/v/ref';
+  if (temCopia) vcop.src = '/v/copia'; else { $('#cx-cop').remove(); $('#g-modo').remove(); E.modo = 'lado'; }
+  if (E.empilhado === null) E.empilhado = I.ref.w >= I.ref.h;          // horizontal empilha, vertical fica lado a lado
+  montarTira(); modo(E.modo); velocidade(E.vel); lupa(E.z, true);
+  if (temCopia) carregarDif();
+  Promise.all([pronto(vref), temCopia ? pronto(vcop) : 1]).then(() => {
+    const c = P.has('cena') ? I.cenas[Math.min(I.cenas.length - 1, Math.max(0, +P.get('cena') - 1))] : null;
+    irPara(P.has('q') ? +P.get('q') : c ? quadro(c.a, fpsR()) : 1).then(() => (window.pronto = true));
+  });
+});
+const pronto = (v) => new Promise((ok) => (v.readyState >= 1 ? ok() : v.addEventListener('loadedmetadata', ok, { once: true })));
+
+// ---------- tamanho: cabe na área, na proporção da referência ----------
+function encaixar() {
+  if (!I) return;
+  const area = $('#area').getBoundingClientRect(), W = area.width - 32, H = area.height - 24, ar = I.ref.w / I.ref.h, gap = 12;
+  const dois = temCopia && E.modo === 'lado';
+  palco.classList.toggle('empilhado', dois && E.empilhado);
+  let w, h;
+  if (dois && E.empilhado) { h = Math.min((H - gap) / 2, W / ar); w = h * ar; }
+  else if (dois) { w = Math.min((W - gap) / 2, H * ar); h = w / ar; }
+  else { w = Math.min(W, H * ar); h = w / ar; }
+  for (const cx of document.querySelectorAll('.caixa')) { cx.style.width = w + 'px'; cx.style.height = h + 'px'; }
+}
+addEventListener('resize', encaixar);
+
+// ---------- tempo: a referência manda, a cópia segue com o deslocamento ----------
+function buscar(v, t) {
+  return new Promise((ok) => {
+    if (!v || !v.src) return ok();
+    const alvo = Math.max(0, Math.min((v.duration || 1e9) - 0.5 / 30, t));
+    if (Math.abs(v.currentTime - alvo) < 1e-4 && !v.seeking) return ok();
+    let feito = false; const fim = () => { if (!feito) { feito = true; ok(); } };
+    v.addEventListener('seeked', () => { v.requestVideoFrameCallback ? v.requestVideoFrameCallback(fim) : fim(); setTimeout(fim, 250); }, { once: true });
+    v.currentTime = alvo;
+  });
+}
+function irPara(q) {
+  const t = tempoDo(Math.max(1, Math.min(quadro(vref.duration || I.ref.dur, fpsR()), Math.round(q))), fpsR());
+  parar();
+  return Promise.all([buscar(vref, t), temCopia ? buscar(vcop, t + E.desloc / fpsR()) : 0]).then(() => { mostrar(t); return quadro(t, fpsR()); });
+}
+const cv = document.getElementById('dif'), cx2 = cv.getContext('2d');
+function pintarDif() {
+  if (E.modo !== 'dif' || !temCopia) return;
+  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1, w = Math.round(r.width * dpr / E.z), h = Math.round(r.height * dpr / E.z);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  cx2.globalCompositeOperation = 'source-over'; cx2.drawImage(vref, 0, 0, w, h);
+  cx2.globalCompositeOperation = 'difference'; cx2.drawImage(vcop, 0, 0, w, h);
+}
+function mostrar(t) {
+  pintarDif();
+  const k = cenaEm(t), c = I.cenas[k];
+  if (k !== cenaAtual) { cenaAtual = k; tira.querySelectorAll('.cn').forEach((e, i) => e.classList.toggle('agora', i === k)); }
+  const qr = quadro(t, fpsR()), tc = temCopia ? vcop.currentTime : 0, qc = quadro(tc, fpsC());
+  $('#rot-ref').textContent = `referência · q${qr}`;
+  if (temCopia) $('#rot-cop').textContent = `cópia · q${qc}${E.desloc ? ` (${E.desloc > 0 ? '+' : ''}${E.desloc})` : ''}`;
+  const nomes = { lado: 'lado a lado', dif: 'diferença', cebola: 'cebola', cortina: 'cortina' };
+  $('#hud').innerHTML = `<em>q${qr}</em> · <em>${t.toFixed(3)} s</em> · cena <em>${c.k}/${I.cenas.length}</em> ${c.a.toFixed(2)}–${c.b.toFixed(2)} s (${(c.b - c.a).toFixed(2)} s)` +
+    (temCopia ? ` · cópia <em>q${qc}</em>, desloc <em>${E.desloc}</em> · ${nomes[E.modo]}` : '') +
+    (dif.length ? ` · diferença neste quadro <em>${(dif[qr - 1] ?? 0).toFixed(1)}</em>` : '') + ` · ${String(E.vel).replace('.', ',')}×${E.laco ? ' · laço' : ''}${E.z > 1 ? ` · lupa ${E.z}×` : ''}`;
+  $('#agulha').style.left = (t / I.ref.dur) * 100 + '%';
+}
+
+let tocando = false;
+function tocar() {
+  if (tocando) return pausar();
+  tocando = true; $('#ic').setAttribute('d', 'M5.5 4h3v12h-3zM11.5 4h3v12h-3z');
+  const c = I.cenas[cenaAtual];
+  if (E.laco && (vref.currentTime >= c.b - 0.5 / fpsR() || vref.currentTime < c.a)) vref.currentTime = c.a;
+  if (temCopia) vcop.currentTime = vref.currentTime + E.desloc / fpsR();
+  vref.play(); if (temCopia) vcop.play();
+  const passo = (_, meta) => {
+    if (!tocando) return;
+    const t = meta ? meta.mediaTime : vref.currentTime, c = I.cenas[cenaAtual];
+    if (E.laco && t >= c.b - 0.5 / fpsR()) { vref.currentTime = c.a; if (temCopia) vcop.currentTime = c.a + E.desloc / fpsR(); }
+    else if (temCopia) {
+      // a cópia acompanha pela velocidade (sem tranco); só pula se escapar mais de 1/4 s
+      const erro = t + E.desloc / fpsR() - vcop.currentTime;
+      if (Math.abs(erro) > 0.25) vcop.currentTime = t + E.desloc / fpsR();
+      else vcop.playbackRate = E.vel * (1 + Math.max(-0.12, Math.min(0.12, erro * 3)));
+    }
+    mostrar(t); vref.requestVideoFrameCallback(passo);
+  };
+  vref.requestVideoFrameCallback(passo);
+}
+function parar() {
+  if (!tocando) return false; tocando = false; $('#ic').setAttribute('d', 'M6.5 4.2v11.6L16 10z');
+  vref.pause(); if (temCopia) { vcop.pause(); vcop.playbackRate = E.vel; } return true;
+}
+function pausar() { if (parar()) irPara(quadro(vref.currentTime, fpsR())); }   // assenta no quadro inteiro
+vref.addEventListener('ended', () => pausar());
+
+// ---------- modos, velocidade, lupa, som ----------
+function modo(m) {
+  if (!temCopia) m = 'lado';
+  E.modo = m; palco.className = m === 'lado' ? '' : 'sobre ' + m;
+  document.querySelectorAll('[data-modo]').forEach((b) => b.classList.toggle('on', b.dataset.modo === m));
+  cortina(E.cortina); encaixar(); if (I && vref.readyState) mostrar(vref.currentTime);
+}
+function cortina(x) {
+  E.cortina = Math.max(0, Math.min(1, x));
+  $('#cx-cop') && ($('#cx-cop').style.clipPath = E.modo === 'cortina' ? `inset(0 0 0 ${E.cortina * 100}%)` : '');
+  $('#cortina').style.left = E.cortina * 100 + '%';
+}
+function velocidade(v) {
+  E.vel = v; vref.playbackRate = v; vcop.playbackRate = v;
+  document.querySelectorAll('[data-vel]').forEach((b) => b.classList.toggle('on', +b.dataset.vel === v));
+}
+function lupa(z, sem) {
+  E.z = z; $('#b-zoom').textContent = `lupa ${z}×`; $('#b-zoom').classList.toggle('on', z > 1);
+  for (const w of document.querySelectorAll('.zoom')) { w.style.transform = `scale(${z})`; w.style.transformOrigin = `${E.fx * 100}% ${E.fy * 100}%`; }
+  if (!sem && I) mostrar(vref.currentTime);
+}
+function som() {
+  E.som = (E.som + 1) % (temCopia ? 3 : 2);
+  vref.muted = E.som !== 1; vcop.muted = E.som !== 2;
+  $('#b-som').textContent = ['mudo', 'som da referência', 'som da cópia'][E.som]; $('#b-som').classList.toggle('on', E.som > 0);
+}
+palco.addEventListener('pointermove', (e) => {
+  const cx = e.target.closest('.caixa') || $('#cx-ref'), r = cx.getBoundingClientRect();
+  E.fx = (e.clientX - r.left) / r.width; E.fy = (e.clientY - r.top) / r.height;
+  if (E.z > 1) lupa(E.z, true);
+  if (E.modo === 'cortina') cortina(E.fx);
+});
+
+// ---------- tira de cenas + curva da diferença ----------
+function montarTira() {
+  const X = (s) => (s / I.ref.dur) * 100 + '%';
+  for (const c of I.cenas) {
+    const e = document.createElement('div'); e.className = 'cn';
+    e.style.left = X(c.a); e.style.width = `calc(${X(c.b - c.a)} - 2px)`; e.textContent = `${c.k} · ${(c.b - c.a).toFixed(1)} s`;
+    tira.insertBefore(e, $('#curva'));
+  }
+  tira.addEventListener('pointerdown', (e) => { const r = tira.getBoundingClientRect(); irPara(quadro(((e.clientX - r.left) / r.width) * I.ref.dur, fpsR())); });
+}
+function carregarDif() {
+  fetch('/dif?desloc=' + E.desloc).then((r) => r.json()).then((d) => {
+    dif = d; const svg = $('#curva'), max = Math.max(8, ...d), n = d.length;
+    svg.setAttribute('viewBox', `0 0 ${n} 34`);
+    const pts = d.map((v, i) => `${i + 0.5},${(34 - (v / max) * 32).toFixed(2)}`).join(' ');
+    svg.innerHTML = `<polyline points="0,34 ${pts} ${n},34" fill="#ff9a5a33" stroke="#ff9a5a" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+    if (vref.readyState) mostrar(vref.currentTime);
+  });
+}
+function deslocar(d) { E.desloc += d; irPara(quadro(vref.currentTime, fpsR())); carregarDif(); }
+
+// ---------- teclas e botões ----------
+$('#b-tocar').onclick = tocar;
+$('#b-laco').onclick = () => { E.laco = !E.laco; $('#b-laco').classList.toggle('on', E.laco); tira.querySelectorAll('.cn').forEach((e, i) => e.classList.toggle('laco', E.laco && i === cenaAtual)); mostrar(vref.currentTime); };
+$('#b-zoom').onclick = () => lupa(E.z === 1 ? 2 : E.z === 2 ? 4 : 1);
+$('#b-som').onclick = som;
+document.querySelectorAll('[data-modo]').forEach((b) => (b.onclick = () => modo(b.dataset.modo)));
+document.querySelectorAll('[data-vel]').forEach((b) => (b.onclick = () => velocidade(+b.dataset.vel)));
+addEventListener('keydown', (e) => {
+  if (!I) return;
+  const q = quadro(vref.currentTime, fpsR()), passo = e.shiftKey ? 10 : 1;
+  const k = { ' ': () => tocar(), ArrowRight: () => irPara(q + passo), ArrowLeft: () => irPara(q - passo),
+    ArrowDown: () => irPara(quadro(I.cenas[Math.min(I.cenas.length - 1, cenaAtual + 1)].a, fpsR())),
+    ArrowUp: () => { const c = I.cenas[cenaAtual]; irPara(quadro(vref.currentTime - c.a > 0.3 ? c.a : I.cenas[Math.max(0, cenaAtual - 1)].a, fpsR())); },
+    1: () => modo('lado'), 2: () => modo('dif'), 3: () => modo('cebola'), 4: () => modo('cortina'),
+    v: () => { E.empilhado = !E.empilhado; encaixar(); }, ',': () => deslocar(-1), '.': () => deslocar(1),
+    z: () => $('#b-zoom').onclick(), l: () => $('#b-laco').onclick(), s: () => som() }[e.key];
+  if (k) { e.preventDefault(); k(); }
+});
+window.irPara = irPara; window.estado = E;
+</script>
+</body>
+</html>

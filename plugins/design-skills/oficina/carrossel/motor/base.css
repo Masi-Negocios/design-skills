@@ -1,0 +1,271 @@
+/* Sistema visual do carrossel exemplo. Tudo é posicionado no panorama inteiro (N páginas x 1080 por 1440).
+   Coordenadas: --p = página (1..N), --x/--y = posição dentro da página. Nada cruza emenda por acidente:
+   só coluna, anel, fio e disco podem cruzar, e sempre centrados na emenda. */
+
+@font-face { font-family: Anton; src: url("../assets/fontes/Anton-Regular.ttf"); }
+@font-face { font-family: M; src: url("../assets/fontes/Montserrat-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: M; src: url("../assets/fontes/Montserrat-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: M; src: url("../assets/fontes/Montserrat-MediumItalic.ttf"); font-weight: 500; font-style: italic; }
+@font-face { font-family: M; src: url("../assets/fontes/Montserrat-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: M; src: url("../assets/fontes/Montserrat-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: M; src: url("../assets/fontes/Montserrat-ExtraBold.ttf"); font-weight: 800; }
+
+:root {
+  /* paleta da exemplo (tela de cores de 30/09/2026) */
+  --terracota: #B24941;
+  --titanio-bruto: #EB6B5A;
+  --linho: #E9E5DC;
+  --linho-claro: #F4F1EA;
+  --destaque: #F1936F;
+  --bordo: #974841;
+  --titanio: #2A2622;
+  --titanio-fundo: #1B1915;
+  --soft-black: #282420;
+
+  --W: 1080px;
+  --H: 1440px;
+  --horizonte: 676px;   /* a linha que sai da capa (medida: y 658 no 1122x1402) */
+  --margem: 88px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--titanio-fundo); }
+body {
+  width: calc(var(--n) * var(--W)); height: var(--H);
+  position: relative; overflow: hidden;
+  font-family: M; color: var(--titanio);
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+}
+
+.el { position: absolute; left: calc((var(--p) - 1) * var(--W) + var(--x, 0) * 1px); top: calc(var(--y, 0) * 1px); }
+
+/* ---------- salas: claro (linho) e escuro (titânio). A troca de sala mora atrás de uma coluna. ---------- */
+.sala { position: absolute; top: 0; height: var(--H);
+  left: calc((var(--de) - 1) * var(--W)); width: calc((var(--ate) - var(--de) + 1) * var(--W)); }
+.sala.clara {
+  background:
+    radial-gradient(ellipse 70% 85% at 12% 0%, rgba(255, 251, 244, .62), rgba(255, 251, 244, 0) 70%),
+    radial-gradient(ellipse 60% 70% at 100% 100%, rgba(42, 38, 34, .07), rgba(42, 38, 34, 0) 70%),
+    var(--linho);
+}
+.sala.escura {
+  background:
+    radial-gradient(ellipse 60% 80% at 40% 0%, rgba(151, 72, 65, .16), rgba(151, 72, 65, 0) 70%),
+    linear-gradient(180deg, var(--titanio) 0%, var(--titanio-fundo) 100%);
+}
+/* a luz laranja da capa entrando na página 2 pela borda esquerda */
+.sala .derrame {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 58% 44% at 0% 47%, rgba(176, 66, 34, .78), rgba(151, 60, 38, .34) 45%, rgba(151, 72, 65, 0) 100%);
+}
+
+/* ---------- coluna: centrada na emenda, do teto ao chão (cobre a troca de sala) ---------- */
+.coluna, .coluna-sombra {
+  position: absolute; top: -2px; height: calc(var(--H) + 4px); width: auto;
+  left: calc(var(--emenda) * var(--W) - 196.4px);
+}
+.coluna-sombra {
+  filter: brightness(0) blur(18px); opacity: var(--sombra, .30);
+  transform: translate(40px, 8px); mix-blend-mode: multiply;
+}
+
+/* ---------- anel e disco ---------- */
+.anel {
+  position: absolute; border-radius: 50%;
+  width: calc(var(--r) * 2px); height: calc(var(--r) * 2px);
+  left: calc(var(--cx) * 1px - var(--r) * 1px - (var(--de) - 1) * var(--W)); top: calc(var(--cy) * 1px - var(--r) * 1px);
+  background: linear-gradient(140deg, #c25a4f 0%, var(--terracota) 38%, #9d3f38 100%);
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - var(--esp) * 1px), #000 calc(100% - var(--esp) * 1px + 1.5px));
+          mask: radial-gradient(circle closest-side, transparent calc(100% - var(--esp) * 1px), #000 calc(100% - var(--esp) * 1px + 1.5px));
+}
+.disco {
+  position: absolute; border-radius: 50%;
+  width: calc(var(--r) * 2px); height: calc(var(--r) * 2px);
+  left: calc(var(--cx) * 1px - var(--r) * 1px - (var(--de) - 1) * var(--W)); top: calc(var(--cy) * 1px - var(--r) * 1px);
+  background: radial-gradient(circle at 30% 14%, #9a4a42 0%, #83403a 36%, #62302b 78%, #4f2622 100%);
+}
+
+/* ---------- fio (o traço da capa): svg do panorama inteiro ---------- */
+.fio { position: absolute; left: 0; top: 0; width: calc(var(--n) * var(--W)); height: var(--H); overflow: visible; }
+
+/* coluna tombada: deitada no chão da página, sempre cruzando uma emenda */
+.tombada { position: absolute; height: auto; filter: drop-shadow(16px 8px 22px rgba(0, 0, 0, .5)); }
+
+/* ---------- estátuas ---------- */
+.estatua { position: absolute; height: auto; }
+.clara .estatua, .estatua.no-claro { filter: drop-shadow(24px 30px 26px rgba(42, 38, 34, .30)); }
+.estatua.no-escuro { filter: drop-shadow(20px 26px 30px rgba(0, 0, 0, .45)); }
+
+/* ---------- texto ---------- */
+.na-linha { top: auto; bottom: calc(var(--H) - var(--horizonte) + var(--folga, 34) * 1px); }
+.numero { font-family: Anton; font-size: 188px; line-height: 1.12; padding: 0 .04em; letter-spacing: -.01em; color: transparent;
+  background: url("../assets/texturas/tex-dente.png") 0 0 / 1200px auto, var(--terracota); background-blend-mode: soft-light;
+  -webkit-background-clip: text; background-clip: text; }
+.numero.no-escuro { background: url("../assets/texturas/tex-dente.png") 0 0 / 1200px auto, var(--titanio-bruto); background-blend-mode: soft-light;
+  -webkit-background-clip: text; background-clip: text; }
+
+.titulo { font-family: Anton; text-transform: uppercase; font-size: 92px; line-height: 1.04; letter-spacing: -.004em; color: var(--titanio); white-space: nowrap; }
+.titulo em { font-style: normal; color: var(--terracota); }
+.no-escuro.titulo { color: var(--linho); }
+.no-escuro.titulo em { color: var(--destaque); }
+
+.corpo { font-size: 31px; line-height: 1.4; font-weight: 500; color: rgba(42, 38, 34, .86); letter-spacing: -.004em; }
+.corpo b { font-weight: 700; color: var(--titanio); }
+.no-escuro.corpo { color: rgba(233, 229, 220, .80); }
+.no-escuro.corpo b { color: var(--linho); }
+
+/* nota de papel com o comando: mesma matéria das etiquetas da capa */
+.nota {
+  background: var(--linho-claro); padding: 26px 30px 30px; color: var(--titanio);
+  box-shadow: 0 1px 1px rgba(42, 38, 34, .06), 12px 18px 30px rgba(42, 38, 34, .16);
+}
+.no-escuro.nota { box-shadow: 0 1px 1px rgba(0, 0, 0, .2), 14px 20px 34px rgba(0, 0, 0, .42); }
+.nota .rotulo { font-size: 21px; font-weight: 700; color: var(--terracota); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.nota .rotulo svg { width: 22px; height: 22px; }
+.nota p { font-size: 24px; line-height: 1.46; font-weight: 500; font-style: italic; letter-spacing: -.004em; }
+.nota p i { font-style: normal; font-weight: 700; color: var(--terracota); }
+
+.marca { width: 112px; left: calc((var(--p) - 1) * var(--W) + 484px) !important; color: var(--titanio); }
+.marca svg { width: 100%; height: auto; display: block; }
+.marca.no-escuro { color: var(--linho); }
+
+/* ---------- matéria: papel fotografado DENTRO de cada sala (fundo e formas), grão fino por cima de tudo ---------- */
+/* textura ÚNICA do panorama: a foto do papel colada com o próprio espelho (emenda sem corte em qualquer largura),
+   repetida em x e posicionada pela coordenada do panorama — salas vizinhas continuam a mesma textura. */
+.sala > .tex { position: absolute; inset: 0; pointer-events: none; background-repeat: repeat-x;
+  background-position: calc((var(--de) - 1) * -1080px) -240px; }
+.sala > .tex.dente { background-image: url("../assets/texturas/tex-dente-telha.png"); background-size: 3277px auto; mix-blend-mode: soft-light; }
+.sala > .tex.fibras { background-image: url("../assets/texturas/tex-fibras-telha.png"); background-size: 3428px auto; mix-blend-mode: multiply; }
+.sala.clara > .tex.dente { opacity: .42; }
+.sala.clara > .tex.fibras { opacity: .14; }
+.sala.escura > .tex.dente { opacity: .30; }
+.sala.escura > .tex.fibras { opacity: .18; }
+.grao-geral { position: absolute; top: 0; height: var(--H); left: calc(var(--de) * 1px); right: 0; pointer-events: none;
+  background: url("../assets/texturas/grao.png") 0 0 / 256px 256px repeat; mix-blend-mode: overlay; opacity: .16; }
+
+/* guias (liga com ?guias) */
+.guias { position: absolute; inset: 0; pointer-events: none; display: none; }
+body.com-guias .guias { display: block; }
+
+/* índice das estações (página de abertura) */
+.indice { display: flex; gap: 0; }
+.indice .est { width: 160px; position: relative; padding-top: 34px; }
+.indice .est::before { content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px; background: var(--titanio-bruto); }
+.indice .est::after { content: ""; position: absolute; top: 6px; left: 14px; right: 0; height: 2px; background: rgba(235, 107, 90, .55); }
+.indice .est:last-child::after { display: none; }
+.indice b { display: block; font-family: Anton; font-weight: 400; font-size: 40px; line-height: 1; color: var(--titanio-bruto); }
+.indice span { display: block; margin-top: 8px; font-size: 22px; font-weight: 600; color: rgba(233, 229, 220, .82); }
+.dica { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 600; color: var(--destaque); }
+.dica svg { width: 26px; height: 26px; }
+.indice.estreito .est { width: 104px; }
+.indice.estreito span { font-size: 18px; }
+.indice.estreito b { font-size: 36px; }
+/* cada estação do índice mede o próprio rótulo (Atendimento é o maior) */
+.indice.estreito .est:nth-child(1) { width: 134px; }
+.indice.estreito .est:nth-child(2) { width: 106px; }
+.indice.estreito .est:nth-child(3) { width: 102px; }
+.indice.estreito .est:nth-child(4) { width: 80px; }
+
+/* texto colado na pilastra: nas páginas com a coluna à DIREITA o bloco alinha pela borda direita (--xd = borda
+   direita dentro da página). A caixa da nota encosta à direita, mas o comando dentro dela continua à esquerda. */
+.el.dir { left: calc((var(--p) - 1) * var(--W) + var(--xd) * 1px); transform: translateX(-100%); text-align: right; }
+.nota.dir { text-align: left; }
+
+/* =====================================================================================================
+   CAPA MOLDE (mesmo estilo da capa "4 formas", montada em camadas para variar só rosto e texto)
+   Medidas tiradas da capa original no 3:4: faixas creme #F9F3EC, tinta terracota #AD4427, círculo do arco
+   centro (740.8, 595.5) r 500, linha do horizonte y 676, linha vertical x 1016.
+   O fundo e os anéis passam 360 px para dentro da página 2 e somem: a emenda 1|2 sai contínua de verdade.
+   ===================================================================================================== */
+.capa-fundo { position: absolute; left: 0; top: 0; width: 1440px; height: var(--H);
+  background:
+    radial-gradient(ellipse 34% 30% at 50% 36%, rgba(236, 132, 78, .55), rgba(236, 132, 78, 0) 100%),
+    radial-gradient(ellipse 40% 38% at 100% 0%, rgba(80, 26, 12, .55), rgba(80, 26, 12, 0) 100%),
+    radial-gradient(ellipse 40% 40% at 100% 100%, rgba(60, 20, 10, .6), rgba(60, 20, 10, 0) 100%),
+    linear-gradient(90deg, #e8dccd 0%, #e0cdb9 22%, #d59a6f 36%, #c9683a 46%, #b9532a 56%, #a54420 68%, #8e391b 76%, #8e391b 100%);
+  -webkit-mask: linear-gradient(90deg, #000 0, #000 1080px, transparent 1440px);
+          mask: linear-gradient(90deg, #000 0, #000 1080px, transparent 1440px); }
+.capa-fundo .bloco { position: absolute; left: 0; top: 720px; width: 150px; height: 720px; background: rgba(236, 226, 214, .55); }
+.capa-riscos { position: absolute; left: 0; top: 0; width: 1440px; height: var(--H); overflow: visible; pointer-events: none;
+  -webkit-mask: linear-gradient(90deg, #000 0, #000 1180px, transparent 1440px);
+          mask: linear-gradient(90deg, #000 0, #000 1180px, transparent 1440px); }
+.capa-rosto { position: absolute; height: auto; filter: drop-shadow(0 30px 40px rgba(60, 20, 8, .28)); }
+.capa-tex { position: absolute; left: 0; top: 0; width: 1080px; height: var(--H); pointer-events: none;
+  background: url("../assets/texturas/tex-dente-telha.png") 0 -240px / 3277px auto repeat-x; mix-blend-mode: soft-light; opacity: .5; }
+
+.faixa { position: absolute; background: #F9F3EC; padding: 4px 22px 0; white-space: nowrap;
+  font-family: Anton; font-size: 136px; line-height: 1.0; letter-spacing: -.03em; color: #151311; text-transform: uppercase;
+  -webkit-text-stroke: 3px currentColor; paint-order: stroke fill;
+  box-shadow: 0 2px 2px rgba(30, 12, 6, .18), 0 9px 16px rgba(30, 12, 6, .34);
+  background-image: url("../assets/texturas/tex-dente.png"); background-size: 1600px auto; background-blend-mode: soft-light; }
+.faixa.tinta2 { color: #AD4427; }
+.faixa.pe { font-family: M; font-weight: 600; font-size: 46px; letter-spacing: .01em; line-height: 1; padding: 16px 24px 14px; -webkit-text-stroke: 0;
+  display: flex; align-items: center; gap: 22px; }
+.faixa.pe svg { width: 64px; height: 40px; color: #AD4427; }
+
+/* sala terracota (variação de cor): terracota → bordô, luz de cima à esquerda */
+.sala.terracota {
+  background:
+    radial-gradient(ellipse 70% 80% at 14% 0%, rgba(255, 196, 168, .20), rgba(255, 196, 168, 0) 70%),
+    radial-gradient(ellipse 60% 70% at 100% 100%, rgba(40, 14, 10, .28), rgba(40, 14, 10, 0) 70%),
+    linear-gradient(180deg, #B24941 0%, #9E4239 60%, #8f3b34 100%);
+}
+.sala.terracota > .tex.dente { opacity: .34; }
+.sala.terracota > .tex.fibras { opacity: .16; }
+.no-terracota.titulo { color: #F4F1EA; }
+.no-terracota.titulo em { color: #2A2622; }
+.no-terracota.corpo { color: rgba(244, 241, 234, .88); }
+.no-terracota.corpo b { color: #fff; }
+.numero.no-terracota { background: url("../assets/texturas/tex-dente.png") 0 0 / 1200px auto, #2A2622; background-blend-mode: soft-light;
+  -webkit-background-clip: text; background-clip: text; }
+.marca.no-terracota { color: #F4F1EA; }
+/* mito: a faixa de papel da capa, riscada */
+.mito { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.mito .faixa { position: relative; display: block; font-size: 92px; padding: 8px 22px 2px; }
+.mito .faixa + .faixa { margin-top: -4px; margin-left: 26px; }
+.mito.dir .faixa + .faixa { margin-left: 0; margin-right: 26px; }
+.mito .faixa::after { content: ""; position: absolute; left: -10px; right: -10px; top: 50%; height: 12px; margin-top: -2px;
+  background: #2A2622; transform: rotate(-2.2deg); border-radius: 2px; }
+.mito.dir { align-items: flex-end; }
+
+/* ---------- mito RASGADO (no lugar do risco): a faixa de papel partida em duas, a metade direita deslocada ---------- */
+.rasgo { position: relative; display: block; }
+.rasgo .faixa { position: relative; display: block; font-size: 108px; padding: 8px 24px 2px; }
+.rasgo .faixa.b { position: absolute; left: 0; top: 0; }
+.rasgo .faixa.a { clip-path: polygon(0 0, 55% 0, 52% 18%, 56% 36%, 51% 55%, 55% 74%, 52% 100%, 0 100%); }
+.rasgo .faixa.b { clip-path: polygon(55% 0, 100% 0, 100% 100%, 52% 100%, 55% 74%, 51% 55%, 56% 36%, 52% 18%); transform: translate(14px, 7px) rotate(1.4deg); }
+.mito2 { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.mito2.dir { align-items: flex-end; }
+.mito2 .rasgo + .rasgo { margin-left: 30px; }
+.mito2.dir .rasgo + .rasgo { margin-left: 0; margin-right: 30px; }
+
+/* ---------- nicho: vão escuro entre duas colunas, centrado na emenda ---------- */
+.nicho { position: absolute; top: 0; height: var(--H); width: 470px; left: calc(var(--emenda) * var(--W) - 235px);
+  background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255, 170, 120, .16), rgba(255, 170, 120, 0) 70%),
+              linear-gradient(180deg, #2A2622 0%, #1B1915 100%);
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, .55); }
+
+/* ---------- CTA "COMENTE / TESTE" nas faixas da capa ---------- */
+.cta-faixas { position: absolute; display: flex; flex-direction: column; align-items: flex-start; }
+.cta-faixas .faixa { position: relative; font-size: 150px; padding: 10px 28px 4px; }
+.cta-faixas .faixa + .faixa { margin-top: -8px; margin-left: 40px; }
+.cta-faixas .faixa.pe { font-size: 34px; margin-left: 10px; margin-top: 12px; white-space: normal; max-width: 700px; line-height: 1.3; }
+.cta-faixas .faixa.texto { font-family: M; font-weight: 600; font-size: 30px; line-height: 1.34; letter-spacing: 0; text-transform: none;
+  -webkit-text-stroke: 0; white-space: normal; max-width: 640px; padding: 16px 22px 16px; margin-top: 18px; margin-left: 12px; }
+.cta-faixas.dir { align-items: flex-end; }
+.cta-faixas.dir .faixa + .faixa { margin-left: 0; margin-right: 40px; }
+/* logo fora do eixo central quando o centro da página tem coluna (variação dos nichos) */
+.marca.m-esq { left: calc((var(--p) - 1) * var(--W) + 88px) !important; }
+.marca.m-dir { left: calc((var(--p) - 1) * var(--W) + 880px) !important; }
+
+/* continuação da capa na página 2 (pixels reais da borda da capa, motor/continuar_capa.py) */
+.sala > .continuacao { position: absolute; left: 0; top: 0; width: 1080px; height: var(--H); }
+/* texto que pode ficar ATRÁS da estátua (estátua na frente do título, coluna na frente da estátua) */
+.atras { z-index: 1; } .frente { z-index: 2; } .coluna.acima, .coluna-sombra.acima { z-index: 3; }
+.cta-faixas.centro { align-items: center; transform: translateX(-50%); }
+.cta-faixas.centro .faixa + .faixa { margin-left: 0; }
+.cta-faixas.centro .faixa.texto { margin-left: 0; text-align: center; }
+/* nicho em arco (alcova de museu) para a estátua do fecho */
+.alcova { position: absolute; background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(255, 170, 120, .14), rgba(255, 170, 120, 0) 70%),
+  linear-gradient(180deg, #2A2622 0%, #1B1915 100%); box-shadow: inset 0 0 70px rgba(0, 0, 0, .55); }

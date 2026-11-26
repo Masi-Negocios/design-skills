@@ -1,0 +1,9 @@
+numpy
+pillow
+mlx-whisper
+opencv-python-headless
+scipy
+matplotlib
+imageio-ffmpeg
+librosa
+soundfile

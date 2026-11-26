@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>editor v4</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg id="filtros" width="0" height="0" aria-hidden="true"><defs></defs></svg>
+
+<div id="palco">
+  <!-- fundo dos splits: escuro com brilho que respira -->
+  <div id="fundo"><img id="desfoque" alt=""><div class="veu"></div><div class="brilho"></div><div class="brilho b2"></div><div class="grade"></div><svg class="aneis" viewBox="0 0 1080 1920" width="1080" height="1920"><circle/><circle/><circle/><circle/></svg></div>
+  <!-- a filmagem: quadro do vídeo, transformável (split, cartão, punch-in) -->
+  <div id="moldura"></div>
+  <div id="placa"><img id="video" alt=""></div>
+  <!-- arte que passa ATRÁS de quem fala -->
+  <div id="pip"><img id="pipimg" alt=""></div>
+  <div id="atras" class="plano"></div>
+  <!-- a pessoa recortada pela máscara, mesma transformação da placa -->
+  <div id="pessoa"><canvas id="video2" width="1080" height="1920"></canvas></div>
+  <!-- arte na frente -->
+  <div id="frente" class="plano"></div>
+  <div id="legenda"></div>
+  <div id="luz"></div>
+  <div id="flash"></div>
+  <div id="vinheta"></div>
+  <div id="grao"></div>
+</div>
+
+<script src="gsap.min.js"></script>
+<script src="CustomEase.min.js"></script>
+<script src="MorphSVGPlugin.min.js"></script>
+<script src="DrawSVGPlugin.min.js"></script>
+<script src="lottie.min.js"></script>
+<script src="motor.js"></script>
+<script src="kit.js"></script>
+</body>
+</html>

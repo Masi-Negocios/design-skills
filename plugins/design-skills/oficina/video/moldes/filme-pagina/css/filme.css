@@ -1,0 +1,33 @@
+/* molde · filme em página · 1920×1080. Troque a paleta e as fontes pelas da marca; a estrutura (.cena > .mundo) fica. */
+@font-face { font-family: Anton; src: url(/oficina/assets/fontes/anton.ttf); font-display: block; }
+@font-face { font-family: Montserrat; src: url(/oficina/assets/fontes/montserrat.ttf); font-weight: 100 900; font-display: block; }
+:root { --papel: #EFEBE4; --tinta: #171614; --cor: #FF5B2E; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; height: 100%; overflow: hidden; }
+#tela { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--tinta); transform-origin: 0 0;
+  font-family: Montserrat, sans-serif; font-weight: 600; letter-spacing: -.02em; color: var(--tinta); }
+/* um plano = uma .cena; dentro dela o .mundo é o que a câmera move (translate + scale) */
+.cena { position: absolute; inset: 0; overflow: hidden; display: none; transform-origin: 960px 540px; }
+.mundo { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.abs { position: absolute; }
+.d { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: -.004em; line-height: 1; white-space: nowrap; }
+i { font-style: normal; display: inline-block; }
+/* fenda: a linha sobe de dentro dela (track matte). A folga do padding não deixa a máscara decepar acento nem descendente */
+.fenda { display: block; overflow: hidden; padding: .16em .04em .22em; margin: -.16em -.04em -.22em; }
+.centro { left: 0; width: 1920px; text-align: center; }
+.chip { position: absolute; padding: 34px 64px 40px; border: 5px solid var(--tinta); border-radius: 26px; font-size: 118px; font-weight: 700;
+  white-space: nowrap; background: var(--papel); overflow: hidden; }
+.chip.escuro { background: var(--tinta); color: var(--papel); }
+.chip.cor { background: var(--cor); }
+.pilha .linha { font-size: 250px; color: var(--papel); }
+.pilha .fenda { position: absolute; left: 0; top: 0; }
+#ponto { width: 180px; height: 180px; border-radius: 50%; background: var(--cor); }
+#assina { font-size: 46px; font-weight: 600; color: var(--tinta); letter-spacing: .01em; }
+/* tecla g ao vivo: eixo central, terços e margem de 90 px */
+#grade { position: absolute; inset: 0; display: none; pointer-events: none; background:
+  linear-gradient(90deg, transparent 959px, #0ff9 959px 961px, transparent 961px),
+  linear-gradient(transparent 539px, #0ff9 539px 541px, transparent 541px),
+  linear-gradient(90deg, transparent 639px, #0ff5 639px 641px, transparent 641px, transparent 1279px, #0ff5 1279px 1281px, transparent 1281px),
+  linear-gradient(transparent 359px, #0ff5 359px 361px, transparent 361px, transparent 719px, #0ff5 719px 721px, transparent 721px);
+  outline: 90px solid #f0f2; outline-offset: -90px; }
+body.grade #grade { display: block; }

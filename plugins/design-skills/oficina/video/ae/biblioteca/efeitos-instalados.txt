@@ -1,0 +1,448 @@
+ | Abertura de grade | ADBE CM GridWipe
+ | Apar.+desap. gradual – m_s | ADBE CM FadeInOutmsec
+ | Apar.+desap. gradual – quad. | ADBE CM FadeInOutFrames
+ | Caixa de texto 2D | Pseudo/ADBE 2D Text Box
+ | Chocalho - cisalhamento | ADBE CM WiggleShear
+ | Chocalho - escala | ADBE CM WiggleScale
+ | Chocalho - gelatina | ADBE CM WiggleGelatin
+ | Chocalho - posição | ADBE CM WigglePosition
+ | Chocalho - rotação | ADBE CM WiggleRotation
+ | Contr. mestres abert. radial | ADBE CM TransRadial
+ | Controle de forma animada | ADBE CM Animated Shape 3
+ | Controle de forma animada | ADBE CM Animated Shape Control
+ | Controle de sequência | ADBE CM Animated Shape 2
+ | Controle mestre abert. cartão | ADBE CM TransCard
+ | Controle mestre de abertura | ADBE CM TransWipe
+ | Controle mestre de atenuação | ADBE CM TransFade
+ | Controle mestre de desliz. | ADBE CM TransSlide
+ | Controle mestre de dissolução | ADBE CM TransDissolve
+ | Controle mestre de transição | ADBE CM TransComplete
+ | Controle mestre est. (canto) | ADBE CM TransCorner
+ | Controle mestre est. (canto) | ADBE CM TransDirection
+ | Controle mestre esticamento | ADBE CM TransStretch
+ | Controles 3D estéreo | ADBE Stereo 3D Controls
+ | Controles de aten. máscara | ADBE CM TransFadeMask
+ | Controles de moeda | Pseudo/ADBE Currency Controls
+ | Controles de porcentagem | Pseudo/ADBE Percentage Controls
+ | Controles de tempo | Pseudo/ADBE Timer Controls
+ | Controles do contador | Pseudo/ADBE Counter Controls
+ | Controles mestres abert. íris | ADBE CM TransIris
+ | Controles mestres de abertura | ADBE CM TransWipeFeath
+ | Cor de preenc. aleatória | ADBE DE Random Fill Color
+ | Cortar bordas | ADBE CM CropEdges
+ | Deslizar - variável | ADBE CM SlideVariable
+ | Deslocar até interno | ADBE CM FlyToInset
+ | Dissolver - desfazer fusão | ADBE CM DissolveUnmelt
+ | Enxame | ADBE DE Swarm
+ | Escala XYZ separada | ADBE Separate XYZ Scale
+ | Escala aleatória | ADBE DE Random Scale
+ | Ficando animado | ADBE Getting Jiggy
+ | Flash opacidade - aleatório | ADBE CM OpacityFlashRandom
+ | Flash opacidade - marc. cam. | ADBE CM OpacityFlashMarkers
+ | Fluir ao longo do tempo | ADBE CM Throw
+ | Girar ao longo do tempo | ADBE CM Spin
+ | Ilum. ambiental - digital | ADBE CM MoodLightDigital
+ | Iluminação ambiental - amorfa | ADBE CM MoodLightAmorph
+ | Iluminação ambiental - traços | ADBE CM MoodLightStreaks
+ | Imagem de amostra | ADBE Sample Image
+ | Medidas da face | Pseudo/ADBE Animal Head14
+ | Modelo de padrão | Pseudo/ADBE Pattern Template
+ | Mola Z no marcador | ADBE DE Z Spring At Marker
+ | Mola Z | ADBE DE Z Spring
+ | Mosaicos rachados | ADBE CM CrackedTiles
+ | Movimento aleatório 1D | ADBE DE Random Motion 1D
+ | Movimento aleatório | ADBE DE Random Motion
+ | Opacidade aleatória | ADBE DE Random Opacity
+ | Oscilar aleatório | ADBE DE Oscillate Random
+ | Oscilar na batida | ADBE DE Oscillate On Beat
+ | Oscilar no marcador | ADBE DE Oscillate At Marker
+ | Oscilar | ADBE DE Oscillate
+ | Pontos de reconhecimento facial | Pseudo/ADBE Animal Head66
+ | Pulso aleatório | ADBE DE Pulse Random
+ | Pulso de opacidade aleatório | ADBE DE Opacity Pulse Random
+ | Pulso de opacidade na batida | ADBE DE Opacity Pulse On Beat
+ | Pulso de opacidade | ADBE DE Opacity Pulse
+ | Pulso na batida | ADBE DE Pulse On Beat
+ | Pulso no marcador | ADBE DE Pulse At Marker
+ | Pulso opacidade no marcador | ADBE DE Opacity Pulse At Marker
+ | Pulso | ADBE DE Pulse
+ | Pêndulo aleatório | ADBE DE Pendulum Random
+ | Pêndulo na batida | ADBE DE Pendulum On Beat
+ | Pêndulo no marcador | ADBE DE Pendulum At Marker
+ | Pêndulo | ADBE DE Pendulum
+ | Rastrear caminho | Pseudo/ADBE Trace Path
+ | Redemoinho de cores | ADBE Color Swirl
+ | Revelação de canto | ADBE CM CornerReveal
+ | Rolagem autom. - horizontal | ADBE CM AutoscrollHorizontal
+ | Rolagem automática - vertical | ADBE CM AutoscrollVertical
+ | Rotação 3D aleatória | ADBE DE Random Rotation 3D
+ | Rotação aleatória | ADBE DE Random Rotation
+ | Salto aleatório | ADBE DE Bounce Random
+ | Salto com escala - aleatório | ADBE CM ScaleBounceRandom
+ | Salto com escala - marc. cam. | ADBE CM ScaleBounceMarkers
+ | Salto com trem. aleatório | ADBE DE Wobble Bounce Random
+ | Salto com trem. na batida | ADBE DE Wobble Bounce On Beat
+ | Salto com trem. no marcador | ADBE DE Wobble Bounce At Marker
+ | Salto com tremulação | ADBE DE Wobble Bounce
+ | Salto na batida | ADBE DE Bounce On Beat
+ | Salto no marcador | ADBE DE Bounce At Marker
+ | Salto | ADBE DE Bounce
+ | Seguir | ADBE DE Follow
+ | Separar posição XYZ | ADBE Separate XYZ Position
+ | Vaz. luz - marcadores camada | ADBE CM LightLeaksMarkers
+ | Vazamentos luz – aleatórios | ADBE CM LightLeaksRandom
+ | Vídeo int. - bordas rasgadas | ADBE CM InsetVideoTorn
+ | Vídeo interno - enquadrado | ADBE CM InsetVideoFramed
+ | Wigglerama | ADBE CM Wigglerama
+ | Ziguezague aleatório | ADBE DE Jiggle Random
+ | Ziguezague na batida | ADBE DE Jiggle On Beat
+ | Ziguezague no marcador | ADBE DE Jiggle At Marker
+ | Ziguezague | ADBE DE Jiggle
+ | Zoom - bolha | ADBE CM ZoomBubble
+ | Zoom - espiral | ADBE CM ZoomSpiral
+ | Zoom - giro 2D | ADBE CM Zoom2DSpin
+ | Zoom - tombamento 3D | ADBE CM Zoom3DTumble
+ | Zoom - tremulação | ADBE CM ZoomWobble
+ | Órbita 3D | ADBE DE Orbit 3D
+ | Órbita | ADBE DE Orbit
+Boris FX Mocha | Mocha AE | mochaAECC
+Canal 3D | Cryptomatte | Cryptomatte
+Canal 3D | EXtractoR | EXtractoR
+Canal 3D | Extrair canal 3D | ADBE AUX CHANNEL EXTRACT
+Canal 3D | Fosco de ID | ADBE ID MATTE
+Canal 3D | Fosco de profundidade | ADBE DEPTH MATTE
+Canal 3D | IDentifier | IDentifier
+Canal 3D | Nevoeiro 3D | ADBE FOG_3D
+Canal 3D | Profundidade de campo | ADBE DEPTH FIELD
+Canal | Alternar canais | ADBE Shift Channels
+Canal | Aritmética composta | ADBE Compound Arithmetic
+Canal | Aritmética | ADBE Arithmetic
+Canal | CC Composite | CS Composite
+Canal | Combinador de canal | ADBE Channel Combiner
+Canal | Composto sólido | ADBE Solid Composite
+Canal | Cálculos | ADBE Calculations
+Canal | Definir canais | ADBE Set Channels
+Canal | Definir fosco | ADBE Set Matte3
+Canal | Inverter | ADBE Invert
+Canal | Mesclar | ADBE Blend
+Canal | Minimax | ADBE Minimax
+Canal | Remover cor fosca | ADBE Remove Color Matting
+Cinema 4D | Cineware | CINEMA 4D Effect
+Controles de expressão | Controle de caixa de seleção | ADBE Checkbox Control
+Controles de expressão | Controle de camada | ADBE Layer Control
+Controles de expressão | Controle de cor | ADBE Color Control
+Controles de expressão | Controle de menu suspenso  | ADBE Dropdown Control
+Controles de expressão | Controle de ponto 3D | ADBE Point3D Control
+Controles de expressão | Controle de ponto | ADBE Point Control
+Controles de expressão | Controle de ângulo | ADBE Angle Control
+Controles de expressão | Controle deslizante | ADBE Slider Control
+Correção de cores | Alterar cor | ADBE Change Color
+Correção de cores | Alterar para cor | ADBE Change To Color
+Correção de cores | Brilho e contraste | ADBE Brightness & Contrast 2
+Correção de cores | CC Color Neutralizer | CS Color Neutralizer
+Correção de cores | CC Color Offset | CC Color Offset
+Correção de cores | CC Kernel | CS Kernel
+Correção de cores | CC Toner | CC Toner
+Correção de cores | Colorama | APC Colorama
+Correção de cores | Contraste automático | ADBE AutoContrast
+Correção de cores | Cor automática | ADBE AutoColor
+Correção de cores | Cor de Lumetri | ADBE Lumetri
+Correção de cores | Cor seletiva | ADBE SelectiveColor
+Correção de cores | Cores de transmissão | ADBE Broadcast Colors
+Correção de cores | Curvas | ADBE CurvesCustom
+Correção de cores | Equalizar | ADBE Equalize
+Correção de cores | Equilíbrio de cores (HLS) | ADBE Color Balance (HLS)
+Correção de cores | Equilíbrio de cores | ADBE Color Balance 2
+Correção de cores | Estabilizador de cores | ADBE Deflicker
+Correção de cores | Exposição | ADBE Exposure2
+Correção de cores | Filtro de fotos | ADBE PhotoFilterPS
+Correção de cores | Gama/pedestal/ganho | ADBE Gamma/Pedestal/Gain2
+Correção de cores | Limitador de vídeo | ADBE DigitalVideoLimiter
+Correção de cores | Link de cores | ADBE Color Link
+Correção de cores | Manter cor | ADBE Leave Color
+Correção de cores | Mapa arbitrário do PS | ADBE PS Arbitrary Map
+Correção de cores | Matiz/saturação | ADBE HUE SATURATION
+Correção de cores | Misturador de canais | ADBE CHANNEL MIXER
+Correção de cores | Níveis (controles individuais) | ADBE Pro Levels2
+Correção de cores | Níveis automáticos | ADBE AutoLevels
+Correção de cores | Níveis | ADBE Easy Levels2
+Correção de cores | Preto e branco | ADBE Black&White
+Correção de cores | Sombra/Realce | ADBE ShadowHighlight
+Correção de cores | Tonalidade | ADBE Tint
+Correção de cores | Transformação OCIO CDL | ADBE OCIO CDL Transform
+Correção de cores | Transformação da exibição OCIO | ADBE OCIO Display Transform
+Correção de cores | Transformação de aparência OCIO | ADBE OCIO Look Transform
+Correção de cores | Transformação de arquivo OCIO | ADBE OCIO FILE Transform
+Correção de cores | Transformação de espaço da cor OCIO | ADBE OCIO Color Space Transform
+Correção de cores | Tritônico | ADBE Tritone
+Correção de cores | Vibração | ADBE Vibrance
+Desfoque e nitidez | CC Cross Blur | CS CrossBlur
+Desfoque e nitidez | CC Radial Blur | CC Radial Blur
+Desfoque e nitidez | CC Radial Fast Blur | CC Radial Fast Blur
+Desfoque e nitidez | CC Vector Blur | CC Vector Blur
+Desfoque e nitidez | Deblur de vibração da câmera | ADBE CameraShakeDeblur
+Desfoque e nitidez | Desfoque bilateral | ADBE Bilateral
+Desfoque e nitidez | Desfoque composto | ADBE Compound Blur
+Desfoque e nitidez | Desfoque de canal | ADBE Channel Blur
+Desfoque e nitidez | Desfoque de lente da câmera | ADBE Camera Lens Blur
+Desfoque e nitidez | Desfoque direcional | ADBE Motion Blur
+Desfoque e nitidez | Desfoque gaussiano | ADBE Gaussian Blur 2
+Desfoque e nitidez | Desfoque inteligente | ADBE Smart Blur
+Desfoque e nitidez | Desfoque radial | ADBE Radial Blur
+Desfoque e nitidez | Desfoque rápido de caixa | ADBE Box Blur2
+Desfoque e nitidez | Máscara de nitidez | ADBE Unsharp Mask2
+Desfoque e nitidez | Nitidez | ADBE Sharpen
+Distorcer | Ampliar | ADBE Magnify
+Distorcer | Ampliação com preservação de detalhes | ADBE Upscale
+Distorcer | CC Bend It | CC Bend It
+Distorcer | CC Bender | CC Bender
+Distorcer | CC Blobbylize | CC Blobbylize
+Distorcer | CC Flo Motion | CC Flo Motion
+Distorcer | CC Griddler | CC Griddler
+Distorcer | CC Lens | CC Lens
+Distorcer | CC Page Turn | CC Page Turn
+Distorcer | CC Power Pin | CC Power Pin
+Distorcer | CC Ripple Pulse | CC Ripple Pulse
+Distorcer | CC Slant | CC Slant
+Distorcer | CC Smear | CC Smear
+Distorcer | CC Split 2 | CC Split 2
+Distorcer | CC Split | CC Split
+Distorcer | CC Tiler | CC Tiler
+Distorcer | Compensação de ótica | ADBE Optics Compensation
+Distorcer | Coordenadas polares | ADBE Polar Coordinates
+Distorcer | Deslocamento turbulento | ADBE Turbulent Displace
+Distorcer | Deslocamento | ADBE Offset
+Distorcer | Dissolver | ADBE LIQUIFY
+Distorcer | Distorção de bézier | ADBE BEZMESH
+Distorcer | Distorção de malha | ADBE MESH WARP
+Distorcer | Distorção de onda | ADBE Wave Warp
+Distorcer | Distorção | ADBE WRPMESH
+Distorcer | Esferizar | ADBE Spherize
+Distorcer | Espelho | ADBE Mirror
+Distorcer | Estabilizador de distorção | ADBE SubspaceStabilizer
+Distorcer | Mancha | ADBE SCHMEAR
+Distorcer | Mapa de deslocamento | ADBE Displacement Map
+Distorcer | Ondulação | ADBE Ripple
+Distorcer | Posicionar borda | ADBE Corner Pin
+Distorcer | Remodelar | ADBE RESHAPE
+Distorcer | Reparo do efeito rolling shutter | ADBE Rolling Shutter
+Distorcer | Saliência | ADBE Bulge
+Distorcer | Transformar | ADBE Geometry2
+Distorcer | Twirl (Legacy) | ADBE Twirl
+Estilizar | Brilho | ADBE Glo2
+Estilizar | CC Block Load | CS BlockLoad
+Estilizar | CC Burn Film | CC Burn Film
+Estilizar | CC Glass | CC Glass
+Estilizar | CC HexTile | CS HexTile
+Estilizar | CC Kaleida | CC Kaleida
+Estilizar | CC Mr. Smoothie | CC Mr. Smoothie
+Estilizar | CC Plastic | CC Plastic
+Estilizar | CC RepeTile | CC RepeTile
+Estilizar | CC Threshold RGB | CC Threshold RGB
+Estilizar | CC Threshold | CC Threshold
+Estilizar | CC Vignette | CS Vignette
+Estilizar | Cartoon | ADBE Cartoonify
+Estilizar | Dispersão | ADBE Scatter
+Estilizar | Entalhe de cor | ADBE Color Emboss
+Estilizar | Entalhe | ADBE Emboss
+Estilizar | Limite | ADBE Threshold2
+Estilizar | Localizar bordas | ADBE Find Edges
+Estilizar | Luz de estroboscópio | ADBE Strobe
+Estilizar | Mosaico de movimento | ADBE Tile
+Estilizar | Mosaico | ADBE Mosaic
+Estilizar | Posterizar | ADBE Posterize
+Estilizar | Texturizar | ADBE Texturize
+Estilizar | Tornar bordas ásperas | ADBE Roughen Edges
+Estilizar | Traçados de pincel | ADBE Brush Strokes
+Fosco | Redução de fosco | ADBE Matte Choker
+Fosco | Redução simples | ADBE Simple Choker
+Fosco | Refinar fosco suave | ADBE RefineMatte2
+Fosco | Refinar fosco sólido | ADBE RefineRBMatte
+Gerar | CC Glue Gun | CC Glue Gun
+Gerar | CC Light Burst 2.5 | CC Light Burst 2.5
+Gerar | CC Light Rays | CC Light Rays
+Gerar | CC Light Sweep | CC Light Sweep
+Gerar | CC Threads | CS Threads
+Gerar | Círculo | ADBE Circle
+Gerar | Degradê de gradientes | ADBE Ramp
+Gerar | Elipse | ADBE ELLIPSE
+Gerar | Escrever em | ADBE Write-on
+Gerar | Espectro de áudio | ADBE AudSpect
+Gerar | Feixe | ADBE Laser
+Gerar | Flash de lente | ADBE Lens Flare
+Gerar | Forma de onda de áudio | ADBE AudWave
+Gerar | Fractal | ADBE Fractal
+Gerar | Grade | ADBE Grid
+Gerar | Gradiente de 4 cores | ADBE 4ColorGradient
+Gerar | Lata de tinta | ADBE Paint Bucket
+Gerar | Ondas de rádio | APC Radio Waves
+Gerar | Padrão de células | ADBE Cell Pattern
+Gerar | Preenchimento com conta-gotas | ADBE Eyedropper Fill
+Gerar | Preenchimento | ADBE Fill
+Gerar | Quadriculado | ADBE Checkerboard
+Gerar | Rabisco | ADBE Scribble Fill
+Gerar | Relâmpago avançado | ADBE Lightning 2
+Gerar | Traçado | ADBE Stroke
+Gerar | Vegas | APC Vegas
+Máscara | Advanced Spill Suppressor | ADBE Spill2
+Máscara | CC Simple Wire Removal | CC Simple Wire Removal
+Máscara | Chave interna/externa | ADBE ATG Extract
+Máscara | Extrair | ADBE Extract
+Máscara | Fosco de diferença | ADBE Difference Matte2
+Máscara | Intervalo de cores | ADBE Color Range
+Máscara | Key Cleaner | ADBE KeyCleaner
+Máscara | Keylight (1.2) | Keylight 906
+Máscara | Máscara de cor linear | ADBE Linear Color Key2
+Máscara | Máscara de diferença de cor | ADBE Color Difference Key
+Máscara | Unmult | ADBE Unmult
+Obsoleto | 3D básico | ADBE Basic 3D
+Obsoleto | Chave de Luma | ADBE Luma Key
+Obsoleto | Desfoque Gaussiano (herdado) | ADBE Gaussian Blur
+Obsoleto | Máscara de cor | ADBE Color Key
+Obsoleto | Reduzir cintilação de entrelaçamento | ADBE Reduce Interlace Flicker
+Obsoleto | Relâmpago | ADBE Lightning
+Obsoleto | Supressor de derramamento | ADBE Spill Suppressor
+Obsoleto | Texto básico | ADBE Basic Text2
+Obsoleto | Texto de caminho | ADBE Path Text
+Obsoleto | mocha shape | ISL MochaShapeImporter
+Perspectiva | Bordas de chanfro | ADBE Bevel Edges
+Perspectiva | CC Cylinder | CC Cylinder
+Perspectiva | CC Environment | CC Environment
+Perspectiva | CC Sphere | CC Sphere
+Perspectiva | CC Spotlight | CC Spotlight
+Perspectiva | Chanfro alfa | ADBE Bevel Alpha
+Perspectiva | Controlador de câmera 3D | ADBE 3D Tracker
+Perspectiva | Sombra projetada | ADBE Drop Shadow
+Perspectiva | Sombra radial | ADBE Radial Shadow
+Perspectiva | Óculos 3D | ADBE 3D Glasses2
+Plugin Everything | Deep Glow 2 | PEDG2
+Plugin Everything | Shadow Studio 3 | PESS3
+Ruído e granulação | Adicionar granulação | VISINF Grain Implant
+Ruído e granulação | Corresponder granulação | VISINF Grain Duplication
+Ruído e granulação | HLS de ruído automático | ADBE Noise HLS Auto2
+Ruído e granulação | HLS de ruído | ADBE Noise HLS2
+Ruído e granulação | Mediana (herdado) | ADBE Median
+Ruído e granulação | Mediana | ADBE PS Median
+Ruído e granulação | Poeira e rabiscos | ADBE Dust & Scratches
+Ruído e granulação | Remover granulação | VISINF Grain Removal
+Ruído e granulação | Ruído alfa | ADBE Noise Alpha2
+Ruído e granulação | Ruído de curvatura | ADBE Curl Noise
+Ruído e granulação | Ruído fractal | ADBE Fractal Noise
+Ruído e granulação | Ruído turbulento | ADBE AIF Perlin Noise 3D
+Ruído e granulação | Ruído | ADBE Noise2
+Simulação | Animação de partículas | ADBE Playgnd
+Simulação | CC Ball Action | CC Ball Action
+Simulação | CC Bubbles | CC Bubbles
+Simulação | CC Drizzle | CC Drizzle
+Simulação | CC Hair | CC Hair
+Simulação | CC Mr. Mercury | CC Mr. Mercury
+Simulação | CC Particle Systems II | CC Particle Systems II
+Simulação | CC Particle World | CC Particle World
+Simulação | CC Pixel Polly | CC Pixel Polly
+Simulação | CC Rainfall | CSRainfall
+Simulação | CC Scatterize | CC Scatterize
+Simulação | CC Snowfall | CSSnowfall
+Simulação | CC Star Burst | CC Star Burst
+Simulação | Cáusticos | APC Caustics
+Simulação | Dança de cartas | APC CardDanceCam
+Simulação | Espuma | APC Foam
+Simulação | Romper | APC Shatter
+Simulação | Universo de onda | APC Wave World
+Tempo | CC Force Motion Blur | CC Force Motion Blur
+Tempo | CC Wide Time | CC Wide Time
+Tempo | Desfoque de movimento de pixel | ADBE OFMotionBlur
+Tempo | Deslocamento de tempo | ADBE Time Displacement
+Tempo | Diferença de tempo | ADBE Difference
+Tempo | Distorção de tempo | ADBE Timewarp
+Tempo | Eco | ADBE Echo
+Tempo | Posterizar tempo | ADBE Posterize Time
+Texto | Números | ADBE Numbers2
+Texto | Timecode | ADBE Timecode
+Transição | Abertura da íris | ADBE IRIS_WIPE
+Transição | Abertura de cartão | APC CardWipeCam
+Transição | Abertura de gradiente | ADBE Gradient Wipe
+Transição | Abertura linear | ADBE Linear Wipe
+Transição | Abertura radial | ADBE Radial Wipe
+Transição | CC Glass Wipe | CC Glass Wipe
+Transição | CC Grid Wipe | CC Grid Wipe
+Transição | CC Image Wipe | CC Image Wipe
+Transição | CC Jaws | CC Jaws
+Transição | CC Light Wipe | CC Light Wipe
+Transição | CC Line Sweep | CS LineSweep
+Transição | CC Radial ScaleWipe | CC Radial ScaleWipe
+Transição | CC Scale Wipe | CC Scale Wipe
+Transição | CC Twister | CC Twister
+Transição | CC WarpoMatic | CC WarpoMatic
+Transição | Dissolver em bloco | ADBE Block Dissolve
+Transição | Venezianas | ADBE Venetian Blinds
+Utilitário | Aplicar LUT de cor | ADBE Apply Color LUT2
+Utilitário | CC Overbrights | CC Overbrights
+Utilitário | Compactação de realce HDR | ADBE HDR ToneMap
+Utilitário | Compressão-expansão de HDR | ADBE Compander
+Utilitário | Conversor de Cineon | ADBE Cineon Converter2
+Utilitário | Conversor de perfil de cores | ADBE ProfileToProfile
+Utilitário | Expandir limites | ADBE GROW BOUNDS
+Vídeo imersivo | Anomalia digital para VR | Mettle SkyBox Digital Glitch
+Vídeo imersivo | Brilho para VR | Mettle SkyBox Glow
+Vídeo imersivo | Conversor de VR | Mettle SkyBox Converter
+Vídeo imersivo | Desfoque para VR | Mettle SkyBox Blur
+Vídeo imersivo | Desvios cromáticos para VR | Mettle SkyBox Chromatic Aberrat
+Vídeo imersivo | Eliminação de ruído para VR | Mettle SkyBox Denoise
+Vídeo imersivo | Esfera de rotação para VR | Mettle SkyBox Rotate Sphere
+Vídeo imersivo | Esfera para plano para VR | Mettle SkyBox Viewer
+Vídeo imersivo | Gradientes de cores para VR | Mettle SkyBox Color Gradients
+Vídeo imersivo | Nitidez para VR | Mettle SkyBox Sharpen
+Vídeo imersivo | Plano para esfera para VR | Mettle SkyBox Project 2D
+Vídeo imersivo | Ruído fractal para VR | Mettle SkyBox Fractal Noise
+_Obsolete | Aplicar LUT de cor | ADBE Apply Color LUT
+_Obsolete | Brilho e contraste | ADBE Brightness & Contrast
+_Obsolete | Brilho externo do Photoshop | ADBE PSL Outer Glow
+_Obsolete | Brilho interno do Photoshop | ADBE PSL Inner Glow
+_Obsolete | CC Composite (obsolete) | CC Composite
+_Obsolete | CC PS Classic (obsolete) | CC PS Classic
+_Obsolete | CC PS LE Classic (obsolete) | CC PS LE Classic
+_Obsolete | CC Rain (obsolete) | CC Rain
+_Obsolete | CC Snow (obsolete) | CC Snow
+_Obsolete | CC Time Blend FX | CC Time Blend FX
+_Obsolete | CC Time Blend | CC Time Blend
+_Obsolete | Chanfro e entalhe do Photoshop | ADBE PSL Bevel Emboss
+_Obsolete | Conversor de Cineon | ADBE Cineon Converter
+_Obsolete | Corretor de cor tridirecional | ADBE Three-Way Color Corrector
+_Obsolete | Definir fosco | ADBE Set Matte2
+_Obsolete | Desfoque de caixa | ADBE Box Blur
+_Obsolete | Desfoque rápido (antigo) | ADBE Fast Blur
+_Obsolete | Equilíbrio de cores | ADBE Color Balance
+_Obsolete | Exposição | ADBE Exposure
+_Obsolete | Filtro de fotos | ADBE Photo Filter
+_Obsolete | HLS de ruído automático | ADBE Noise HLS Auto
+_Obsolete | HLS de ruído | ADBE Noise HLS
+_Obsolete | Limite | ADBE Threshold
+_Obsolete | Marionete | ADBE FreePin3
+_Obsolete | Máscara de nitidez | ADBE Unsharp Mask
+_Obsolete | Níveis (controles individuais) | ADBE Pro Levels
+_Obsolete | Níveis de alfa | ADBE Alpha Levels2
+_Obsolete | Níveis de alfa | ADBE Alpha Levels3
+_Obsolete | Níveis | ADBE Easy Levels
+_Obsolete | Pincel tipo rotoscópio e Refinar borda | ADBE Samurai
+_Obsolete | Pintura | ADBE Paint
+_Obsolete | Preenchimento sólido do Photoshop | ADBE PSL Solid Fill
+_Obsolete | Refinar fosco | ADBE RefineMatte
+_Obsolete | Ruído alfa | ADBE Noise Alpha
+_Obsolete | Ruído | ADBE Noise
+_Obsolete | Sombra interna do Photoshop | ADBE PSL Inner Shadow
+_Obsolete | Sombra projetada do Photoshop | ADBE PSL Drop Shadow
+_Obsolete | Transformar | ADBE Geometry
+_Obsolete | Óculos 3D (obsoleto) | ADBE 3D Glasses
+Áudio | Atraso | ADBE Aud Delay
+Áudio | Compactador | ADBE Aud Compressor
+Áudio | Distorção | ADBE Aud Distortion
+Áudio | EQ paramétrica | ADBE Param EQ
+Áudio | Flange e coro | ADBE Aud_Flange
+Áudio | Graves e agudos | ADBE Aud BT
+Áudio | Mixer estéreo | ADBE Aud Stereo Mixer
+Áudio | Modulador | ADBE Aud Modulator
+Áudio | Para trás | ADBE Aud Reverse
+Áudio | Passagem de alto-baixo | ADBE Aud HiLo
+Áudio | Porta | ADBE Aud Gate
+Áudio | Reverberação | ADBE Aud Reverb
+Áudio | Tom | ADBE Aud Tone

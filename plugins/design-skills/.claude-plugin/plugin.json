@@ -1,0 +1,21 @@
+{
+  "name": "design-skills",
+  "description": "Estúdio de design e de vídeo para o Claude Code: leis de composição, landing, site, marca, UX de plataforma, carrossel, edição de reels e filme de motion, com agentes revisores e uma oficina de vídeo que mede tudo antes de mostrar.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Consultoria Negócios"
+  },
+  "keywords": [
+    "design",
+    "landing page",
+    "motion",
+    "edição de vídeo",
+    "reels",
+    "after effects",
+    "gsap",
+    "marca",
+    "ux"
+  ],
+  "license": "LicenseRef-Proprietary",
+  "repository": "https://github.com/Masi-Negocios/design-skills"
+}

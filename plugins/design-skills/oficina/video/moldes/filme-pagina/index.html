@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>molde · filme em página</title>
+<link rel="stylesheet" href="css/filme.css">
+<script type="importmap">{ "imports": { "gsap": "/lib/gsap/index.js" } }</script>
+</head>
+<body>
+<div id="tela">
+
+  <!-- 1 · três ideias num mundo só. O escuro do plano 2 já existe à direita: o chicote termina em cima dele -->
+  <div class="cena" id="c1" style="background:var(--papel)"><div class="mundo">
+    <div class="abs" style="left:2500px;top:-4000px;width:7000px;height:10000px;background:var(--tinta)"></div>
+    <div class="chip" id="k1" style="left:230px;top:210px"><span>um mundo.</span></div>
+    <div class="chip escuro" id="k2" style="left:900px;top:455px"><span>uma câmera.</span></div>
+    <div class="chip cor" id="k3" style="left:330px;top:700px"><span>nunca parada.</span></div>
+  </div></div>
+
+  <!-- 2 · texto por palavra, ancorado pela base; o ponto final é o elemento em que a câmera entra -->
+  <div class="cena" id="c2" style="background:var(--tinta)"><div class="mundo">
+    <div class="abs pilha" id="pilha" style="left:260px;top:600px">
+      <div class="fenda"><div class="d linha">o pico</div></div>
+      <div class="fenda"><div class="d linha">cai na</div></div>
+      <div class="fenda"><div class="d linha">batida</div></div>
+    </div>
+    <div class="abs" id="ponto"></div>
+  </div></div>
+
+  <!-- 3 · o mundo que morava dentro do ponto -->
+  <div class="cena" id="c3" style="background:var(--cor)"><div class="mundo">
+    <div class="abs centro" style="top:290px"><div class="fenda"><div class="d linha" id="t3a" style="font-size:200px;color:var(--tinta)">a câmera entra</div></div></div>
+    <div class="abs centro" style="top:500px"><div class="fenda"><div class="d linha" id="t3b" style="font-size:200px;color:var(--papel)">no elemento.</div></div></div>
+    <div class="abs centro" id="assina" style="top:770px">filme em página · GSAP · sem After Effects</div>
+  </div></div>
+
+  <div id="grade"></div>
+</div>
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>

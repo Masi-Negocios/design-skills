@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Skills: o estúdio de design e de vídeo no seu Claude</title>
+  <meta name="description" content="12 skills, 18 agentes e uma oficina de edição de vídeo para o Claude Code. Landing, site, marca, carrossel, reels e filme de motion, com tudo medido antes de mostrar.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("movimento");</script>
+</head>
+<body>
+  <a class="pular" href="#instalar">Pular para a instalação</a>
+
+  <header class="nav">
+    <div class="nav-dentro">
+      <a class="nav-marca" href="#topo" aria-label="Masi Negócios, voltar ao topo"><img src="img/masi-light.svg" alt="Masi Negócios" width="1831" height="164"></a>
+      <nav class="nav-elos" aria-label="Seções">
+        <a href="#skills">Skills</a>
+        <a href="#aprende">Como aprende</a>
+        <a href="#video">Vídeo</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <div class="nav-fim"><a class="botao botao-lima botao-p" href="#instalar">Instalar</a></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Abertura: a promessa, o botão e três regras de verdade tiradas do pacote. -->
+    <section class="hero" id="topo">
+      <div class="hero-grade">
+        <div class="hero-texto">
+          <p class="hero-produto">Design Skills</p>
+          <h1>O estúdio de design e de vídeo no seu Claude.</h1>
+          <p class="hero-apoio"><span data-n="skills">12</span> skills, <span data-n="agentes">18</span> agentes e uma oficina de edição que mede cada vídeo antes de mostrar. Landing, site, marca, carrossel, reels e filme de motion.</p>
+          <div class="hero-acoes">
+            <a class="botao botao-lima" href="#instalar">Instalar em dois comandos</a>
+            <a class="elo" href="#skills">Ver as <span data-n="skills">12</span> skills<span class="elo-seta" aria-hidden="true">›</span></a>
+          </div>
+        </div>
+        <div class="regras" aria-label="Três regras que vêm no pacote">
+          <p class="regras-rotulo">Três das regras que vêm no pacote, com a frase de quem reprovou</p>
+          <article class="regra">
+            <p class="regra-onde">Câmera <span>01/10</span></p>
+            <h2>Todo movimento de câmera tem gráfico de velocidade.</h2>
+            <p class="regra-fala">“Ficou lento. Não tem nenhum tipo de gráfico de velocidade aplicado no movimento.”</p>
+          </article>
+          <article class="regra">
+            <p class="regra-onde">Texto em vídeo <span>26/10</span></p>
+            <h2>Todo texto entra como a legenda: desfoque, opacidade e subida curta. Nunca quique.</h2>
+            <p class="regra-fala">“Esse efeito de bounce que você colocou para revelar o texto, eu não gosto.”</p>
+          </article>
+          <article class="regra">
+            <p class="regra-onde">Composição <span>13/11</span></p>
+            <h2>Valor com unidade não se parte.</h2>
+            <p class="regra-fala">“R$ 5.000”, “12x” e “4 meses” levam espaço que não quebra, senão o “R$” fica sozinho no fim da linha no celular.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Os números do pacote, contados nos arquivos. -->
+    <section class="numeros" aria-label="O pacote em números">
+      <dl class="numeros-grade">
+        <div class="revela"><dt><span data-n="skills">12</span></dt><dd>skills que entram sozinhas pelo pedido</dd></div>
+        <div class="revela"><dt><span data-n="agentes">18</span></dt><dd>agentes: quem pesquisa, quem executa e quem revisa</dd></div>
+        <div class="revela"><dt>160</dt><dd>regras de edição de reels, cada uma com data</dd></div>
+        <div class="revela"><dt>34</dt><dd>peças prontas no motor de reels</dd></div>
+      </dl>
+      <p class="numeros-fonte">Contado nos arquivos do pacote, versão <span data-n="versao">1.0.0</span>.</p>
+    </section>
+
+    <section class="bloco" id="skills">
+      <div class="cabeca revela">
+        <p class="rotulo">O que vem</p>
+        <h2>Você pede o trabalho. A skill certa entra sozinha.</h2>
+        <p class="apoio">Cada linha abaixo é uma skill. O exemplo é um pedido que você pode escrever do jeito que está.</p>
+      </div>
+      <div id="catalogo" class="catalogo"></div>
+      <div class="equipe revela">
+        <h3>A equipe que as skills convocam</h3>
+        <div id="agentes" class="equipe-grade"></div>
+      </div>
+    </section>
+
+    <section class="bloco bloco-cinza" id="aprende">
+      <div class="cabeca revela">
+        <p class="rotulo">Como aprende</p>
+        <h2>O pacote começa com as regras do autor e termina com as suas.</h2>
+        <p class="apoio">Quando você aprova ou reprova alguma coisa, o Claude registra com a sua frase e a data. Esse registro fica numa pasta sua, fora do plugin, e vale acima da base.</p>
+      </div>
+      <div class="camadas">
+        <article class="camada revela">
+          <p class="camada-rotulo">Vem no pacote</p>
+          <h3>A base</h3>
+          <pre class="arvore" aria-label="Pastas do plugin"><b>design-skills/</b>
+  skills/          as 12 skills
+  agents/          os 18 agentes
+  oficina/video/   motor, moldes e regras
+  hooks/           os três ganchos</pre>
+          <p>Atualiza quando sai versão nova. Você nunca edita.</p>
+        </article>
+        <article class="camada camada-sua revela">
+          <p class="camada-rotulo">É seu</p>
+          <h3>A sua casa</h3>
+          <pre class="arvore" aria-label="Pastas de quem usa"><b>~/.claude/design-skills/</b>
+  marcas/          a ficha de cada marca sua
+  leis/            o que você aprovou ou reprovou
+  acervo/          as referências que você dissecou
+  config.json      onde fica cada oficina</pre>
+          <p>Sobrevive a toda atualização. Vale acima da base.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloco" id="video">
+      <div class="cabeca revela">
+        <p class="rotulo">Oficina de vídeo</p>
+        <h2>Cada vídeo é medido antes de chegar até você.</h2>
+        <p class="apoio">O Claude não ouve nem vê movimento. Por isso a oficina mede com ferramenta e só mostra depois de conferir.</p>
+      </div>
+      <ol class="medidas">
+        <li class="revela"><span class="medida-n">1</span><div><h3>Imagem</h3><p>Texto em cima de texto, rosto coberto, margem e área segura do Reels, em folhas de quadros.</p></div><code>conferir.py</code></li>
+        <li class="revela"><span class="medida-n">2</span><div><h3>Som</h3><p>Cada efeito contra a voz, a música contra a voz, volume e pico do arquivo final.</p></div><code>medir-som.py</code></li>
+        <li class="revela"><span class="medida-n">3</span><div><h3>Câmera</h3><p>Gráfico de velocidade de cada gesto e nenhum trecho parado.</p></div><code>grafico-velocidade.mjs</code></li>
+        <li class="revela"><span class="medida-n">4</span><div><h3>Revisão</h3><p>Um agente que não fez o vídeo lê os relatórios e aprova ou reprova, com o instante de cada defeito.</p></div><code>regulador-video</code></li>
+      </ol>
+      <div class="notas">
+        <div class="nota revela">
+          <h3>O que precisa</h3>
+          <p>Mac com Apple Silicon, <code>ffmpeg</code>, <code>node</code> e Python. After Effects só para o caminho com After. As skills de design, página e marca rodam em qualquer computador.</p>
+        </div>
+        <div class="nota revela">
+          <h3>O que não vem</h3>
+          <p>Sons, músicas e plugins pagos do After, porque são de terceiros. O motor sintetiza os efeitos e, no Mac, um comando monta uma biblioteca inicial com os sons do sistema.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- A conversão: instalar. O botão do topo e o da navegação caem aqui. -->
+    <section class="bloco bloco-preto" id="instalar">
+      <div class="instalar revela">
+        <div class="instalar-texto">
+          <p class="rotulo">Instalação</p>
+          <h2>Dois comandos e uma frase.</h2>
+          <p class="apoio">Precisa do Claude Code instalado. Leva menos de um minuto, e a oficina de vídeo você decide depois se instala.</p>
+        </div>
+        <ol class="passos">
+          <li>
+            <p class="passo-titulo"><span>1</span>Adicione o repositório e instale</p>
+            <div class="comando"><code id="c1">claude plugin marketplace add Masi-Negocios/design-skills</code><button type="button" class="copiar" data-copiar="c1">Copiar</button></div>
+            <div class="comando"><code id="c2">claude plugin install design-skills@design-skills</code><button type="button" class="copiar" data-copiar="c2">Copiar</button></div>
+          </li>
+          <li>
+            <p class="passo-titulo"><span>2</span>Abra o Claude Code e escreva</p>
+            <div class="comando"><code id="c3">testar as design skills</code><button type="button" class="copiar" data-copiar="c3">Copiar</button></div>
+            <p class="passo-nota">Ele confirma a instalação e mostra tudo o que vem no pacote.</p>
+          </li>
+          <li>
+            <p class="passo-titulo"><span>3</span>Quando quiser editar vídeo</p>
+            <div class="comando"><code id="c4">configurar o estúdio</code><button type="button" class="copiar" data-copiar="c4">Copiar</button></div>
+            <p class="passo-nota">Cria as suas pastas e instala a oficina de vídeo com as dependências.</p>
+          </li>
+        </ol>
+        <p class="instalar-app">No app do Claude: Customize, Plugins, Add marketplace, Add from a repository, e cole <code>Masi-Negocios/design-skills</code>. No app funcionam as skills de design, página e marca.</p>
+      </div>
+    </section>
+
+    <section class="bloco" id="duvidas">
+      <div class="cabeca revela">
+        <p class="rotulo">Dúvidas</p>
+        <h2>Antes de instalar</h2>
+      </div>
+      <div class="faq">
+        <details class="revela"><summary>Preciso saber programar?</summary><p>Não. Você escreve o pedido em português e o Claude Code faz. Ajuda saber abrir o terminal para colar os dois comandos da instalação.</p></details>
+        <details class="revela"><summary>Posso mudar as regras?</summary><p>Pode e deve. As regras que vêm são o gosto de quem fez o pacote. As suas ficam em <code>~/.claude/design-skills/leis/</code> e, na oficina de vídeo, em <code>MINHAS-REGRAS.md</code>. Na leitura, a sua vale acima da base.</p></details>
+        <details class="revela"><summary>Funciona sem o After Effects?</summary><p>Funciona. Reels com pessoa falando e filme de motion em página saem sem After. O After entra só se você pedir o projeto montado por script.</p></details>
+        <details class="revela"><summary>Gera imagem e vídeo com IA?</summary><p>As skills sabem montar o prompt e as referências, e usam o conector de geração que você tiver ligado. Geração gasta crédito seu, então o Claude diz o custo e pede antes.</p></details>
+        <details class="revela"><summary>De quem são os nomes citados nas regras?</summary><p>Clientes e pessoas foram trocados por rótulos, como “cliente de IA” e “o apresentador”. As datas e as frases são reais.</p></details>
+        <details class="revela"><summary>Como eu desligo os lembretes automáticos?</summary><p>No arquivo <code>~/.claude/design-skills/config.json</code>: <code>"gancho_video": false</code> desliga o lembrete de vídeo e <code>"aprendizado": false</code> desliga o registro no fim da sessão.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-dentro">
+      <img src="img/masi-dark.svg" alt="Masi Negócios" width="1831" height="164">
+      <p>Design Skills, versão <span data-n="versao">1.0.0</span>. O uso segue a licença do repositório.</p>
+      <nav aria-label="Rodapé"><a href="https://github.com/Masi-Negocios/design-skills">Repositório</a><a href="https://github.com/Masi-Negocios/design-skills/blob/main/LICENSE">Licença</a><a href="#instalar">Instalar</a></nav>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

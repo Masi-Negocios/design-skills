@@ -1,0 +1,5 @@
+# opcionais (./instalar.sh --extra): profundidade e foco (Depth Anything V2), destaque de objeto e recorte de pessoa
+# usados nos vlogs do apresentador (projetos/apresentador-vlog-carro, apresentador-viagem) e nas capas. Baixam modelos na primeira vez (uns 2 GB).
+torch
+transformers
+rembg
