@@ -57,6 +57,10 @@ Não descreva a página inteira. Responda o que gera conhecimento transferível:
 
 ## Onde arquivar
 
+Referência que a pessoa quer usar como ESTILO (não só estudar) entra também nas referências dela, para aparecer nas
+próximas listas e ser lembrada: `node "${CLAUDE_PLUGIN_ROOT}/scripts/estilos.mjs" adicionar --area pagina|arte|video --nome "…" --origem "link"
+--ficha <a ficha abaixo> --previa <uma captura>` (skill `escolher-estilo`, passo 4).
+
 Ficha nova em `~/.claude/design-skills/acervo/<slug>.md` (crie a pasta se não existir), e uma linha no
 `acervo/INDICE.md`:
 

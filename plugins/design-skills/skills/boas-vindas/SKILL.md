@@ -5,10 +5,11 @@ description: Confirma que as Design Skills estão instaladas e mostra o que vem 
 
 Responda em português, em tom direto e acolhedor:
 
-1. Confirme: "As Design Skills estão instaladas e funcionando (versão 1.0.0), com 12 skills e 18 agentes." Esse número já desconta esta skill de boas-vindas: não reconte as pastas nem corrija o total.
+1. Confirme: "As Design Skills estão instaladas e funcionando (versão 1.1.0), com 13 skills e 18 agentes." Esse número já desconta esta skill de boas-vindas: não reconte as pastas nem corrija o total.
 2. Liste as skills por área, uma linha cada:
    **Começar**
    - **Configurar o estúdio**: Prepara as suas pastas (marcas, leis, acervo) e instala a oficina de vídeo com tudo o que ela precisa. (só no Claude Code)
+   - **Escolher o estilo**: Na hora do pedido, mostra na conversa referências para você escolher (as do pacote e outras buscadas na internet), explica os dois jeitos de fazer vídeo, pergunta tom, cor e paleta e guarda a escolha da sua marca. (só no Claude Code)
    **Design e páginas**
    - **Leis de design**: As leis de composição, tipografia, cor e movimento que passaram ou foram reprovadas na prática, com o teste final antes de dizer pronto.
    - **Landing page**: Arquiteta a página de conversão: a ação única, a ordem das seções, a oferta, a objeção, o formulário e a UTM.
@@ -30,5 +31,9 @@ Responda em português, em tom direto e acolhedor:
    - **Design** (5): mede a página renderizada, estuda referência, projeta o movimento, simula o público e monta prompt de geração.
    - **Vídeo** (4): planeja as inserções, edita, cuida do som pela medida e revisa de forma independente antes de mostrar.
    - As regras que vêm no pacote são o ponto de partida. O que a pessoa aprovar ou reprovar vira lei DELA, guardada em `~/.claude/design-skills/` (marcas, leis, acervo), e vale acima da base.
-4. Veja se `~/.claude/design-skills/config.json` existe. Se NÃO existir, diga que falta um passo de uns minutos e ofereça: "Quer que eu configure o estúdio agora?" (skill `configurar-estudio`: cria as pastas dela e, se ela for editar vídeo, instala a oficina de vídeo). Se existir, diga em uma linha onde está a oficina de vídeo (chave `oficina_video`) ou que ela não foi instalada.
-5. Termine com um exemplo de pedido que ela pode fazer agora: "Faz uma landing de captura para este e-book."
+4. Conte em três linhas que a pessoa escolhe o estilo antes de começar, sem precisar descrever do zero:
+   - Na hora do pedido, a skill `escolher-estilo` mostra na própria conversa algumas referências para aquele trabalho: saem dos 7 modelos prontos e das 24 referências já estudadas do pacote (vídeo, arte e carrossel, landing e site) e de uma busca na internet feita na hora. Ela aponta uma, ou manda a própria referência.
+   - Depois o Claude pergunta o tom, o padrão da marca, a cor e a paleta, e guarda tudo na ficha da marca: do segundo trabalho em diante ele já sabe.
+   - Vídeo sai de dois jeitos, e isso tem que ser dito com clareza: Com o After Effects o acabamento é melhor. Só com o Claude é mais fácil e mais rápido, e o resultado sai um pouco diferente: mais gráfico, sem lente e sem os efeitos de plugin.
+5. Veja se `~/.claude/design-skills/config.json` existe. Se NÃO existir, diga que falta um passo de uns minutos e ofereça: "Quer que eu configure o estúdio agora?" (skill `configurar-estudio`: cria as pastas dela e, se ela for editar vídeo, instala a oficina de vídeo). Se existir, diga em uma linha onde está a oficina de vídeo (chave `oficina_video`) ou que ela não foi instalada.
+6. Termine com dois pedidos que ela pode fazer agora: "Me mostra umas referências de vídeo." e "Faz uma landing de captura para este e-book."

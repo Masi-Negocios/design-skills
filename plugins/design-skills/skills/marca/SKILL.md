@@ -17,6 +17,9 @@ carrega as duas.
    nome ou tom — chutar identidade é o erro mais caro que existe aqui.
 3. Componha seguindo `gosto-design`.
 4. Antes de entregar, rode os dois checklists: o da marca e o do `gosto-design`.
+5. O bloco **Escolhas de estilo** no fim da ficha (referência escolhida por área, caminho de vídeo, tom, cor e
+   paleta) é gravado pela skill `escolher-estilo`. Vale como decisão de quem usa: não reescreva à mão. Ficha sem o
+   bloco para a área do trabalho: rode `escolher-estilo` antes de compor.
 
 ## Marcas cadastradas
 

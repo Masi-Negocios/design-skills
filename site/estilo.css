@@ -154,6 +154,41 @@ h3 { font-size: 1.1875rem; line-height: 1.25; letter-spacing: -0.02em; }
 .notas { max-width: var(--largura); margin: clamp(2rem, 4vw, 3rem) auto 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); }
 .nota p { margin-top: 0.45rem; color: var(--cinza); font-size: 0.9375rem; line-height: 1.45; }
 
+/* --- estilos: os dois jeitos de fazer vídeo e os modelos do pacote ------------ */
+h4 { margin: 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+.vias-topo, .modelos-topo { max-width: var(--largura); margin: 0 auto 1.1rem; }
+.modelos-topo { margin-top: clamp(2.5rem, 5vw, 3.75rem); }
+.vias-topo p, .modelos-topo p { margin-top: 0.35rem; max-width: 62ch; color: var(--cinza); }
+.vias { max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+.via { padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--branco); border-radius: var(--raio); }
+.via h4 { font-size: 1.625rem; letter-spacing: -0.028em; }
+.via-quem { margin-top: 0.4rem; color: var(--cinza); }
+.via dl { margin-top: 1.3rem; }
+.via dl div { padding: 0.9rem 0; border-top: 1px solid var(--linha); }
+.via dl div:last-child { padding-bottom: 0; }
+.via dt { font-size: 0.8125rem; font-weight: 600; color: var(--cinza); }
+.via dd { margin-top: 0.2rem; font-size: 0.9375rem; line-height: 1.45; }
+.via-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.via-tag { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 980px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+.via-after { background: var(--verde-escuro); color: var(--sobre-preto); }
+.via-claude { background: var(--lima); color: var(--verde-escuro); }
+.amostras { max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+.amostra { background: var(--branco); border-radius: var(--raio); overflow: hidden; }
+.amostra-midia { aspect-ratio: 16 / 9; background: var(--preto); }
+.amostra-midia video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.amostra-midia.em-pe video { object-fit: contain; }
+.amostra-texto { padding: clamp(1.1rem, 2.2vw, 1.6rem); }
+.amostra-texto h4 { margin-top: 0.7rem; font-size: 1.3125rem; letter-spacing: -0.024em; }
+.amostra-texto p { margin-top: 0.5rem; color: var(--cinza); font-size: 0.9375rem; line-height: 1.45; }
+.amostra-texto .via-tags { margin-top: 0; }
+.amostra-texto .amostra-nota { font-size: 0.8125rem; }
+.modelos { max-width: var(--largura); margin: clamp(1.5rem, 3vw, 2.25rem) auto 0; border-bottom: 1px solid var(--linha); }
+.modelo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0.5rem 2.2rem; padding: 1.3rem 0; }
+.modelo + .modelo { border-top: 1px solid #e3e3e8; }
+.modelo .via-tags { margin-top: 0.5rem; }
+.modelo > p { color: var(--cinza); font-size: 0.9375rem; line-height: 1.45; }
+.estilos-mais { max-width: var(--largura); margin: 1.4rem auto 0; color: var(--cinza); font-size: 0.9375rem; }
+
 /* --- instalar: a conversão, num cartão com o contexto ------------------------ */
 .instalar { max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
 .instalar h2 { margin-top: 0.6rem; }
@@ -204,7 +239,7 @@ h3 { font-size: 1.1875rem; line-height: 1.25; letter-spacing: -0.02em; }
 }
 
 @media (max-width: 900px) {
-  .hero-grade, .instalar, .camadas { grid-template-columns: minmax(0, 1fr); }
+  .hero-grade, .instalar, .camadas, .vias { grid-template-columns: minmax(0, 1fr); }
   .hero-apoio { max-width: 40ch; }
   .numeros-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .area { grid-template-columns: minmax(0, 1fr); }
@@ -214,7 +249,7 @@ h3 { font-size: 1.1875rem; line-height: 1.25; letter-spacing: -0.02em; }
   .nav-dentro { grid-template-columns: 1fr auto; }
 }
 @media (max-width: 640px) {
-  .skill { grid-template-columns: minmax(0, 1fr); }
+  .skill, .modelo, .amostras { grid-template-columns: minmax(0, 1fr); }
   .skill-pedido { margin-top: 0.5rem; }
   .medidas li { grid-template-columns: 2.25rem minmax(0, 1fr); }
   .medidas code { grid-column: 2; }

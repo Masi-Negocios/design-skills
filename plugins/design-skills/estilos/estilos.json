@@ -1,0 +1,349 @@
+{
+  "_leia": "Catálogo de estilos das Design Skills: os modelos prontos (têm molde ou manual no pacote) e as referências que o autor já estudou (têm análise escrita; o vídeo ou o site é de terceiros e abre pelo link). É o que a skill escolher-estilo mostra no chat (scripts/estilos.mjs listar), junto com o que ela busca na internet na hora, e é de onde sai a seção de estilos da página. Depois de editar: python3 scripts/gerar.py na raiz do repositório.",
+
+  "areas": [{"id": "video", "nome": "Vídeo"}, {"id": "arte", "nome": "Arte e carrossel"}, {"id": "pagina", "nome": "Landing e site"}],
+
+  "caminhos": {
+    "resumo": "Dá para fazer vídeo de dois jeitos. Com o After Effects o acabamento é melhor. Só com o Claude é mais fácil e mais rápido, e o resultado sai um pouco diferente: mais gráfico, sem lente e sem os efeitos de plugin.",
+    "after": {
+      "nome": "Com o After Effects",
+      "paraQuem": "Para quem já usa o After ou quer o vídeo com o melhor acabamento.",
+      "sai": "O projeto .aep nasce de um script e fica aberto para você mexer: câmera 3D de dois nulos, foco de lente, desfoque de movimento, colagem em camadas, texto dentro da cena e os plugins que você tiver.",
+      "precisa": "After Effects instalado e aberto (testado no 2026), com a permissão de script ligada.",
+      "limite": "Leva mais tempo, depende do After aberto e você precisa saber abrir e renderizar o projeto."
+    },
+    "claude": {
+      "nome": "Só com o Claude",
+      "paraQuem": "Para quem não tem o After ou quer o caminho mais fácil.",
+      "sai": "O Claude monta e renderiza sozinho: reels com legenda palavra por palavra, texto, box, cortes e som; e filme de motion tipográfico feito numa página e gravado quadro a quadro, com desfoque de movimento de verdade.",
+      "precisa": "Node, ffmpeg e o Chromium que a oficina instala. Nada da Adobe.",
+      "limite": "O visual é mais limpo e gráfico. Não tem profundidade de campo de lente, brilho e luz de plugin, rotoscopia fina nem a colagem de papel em camadas."
+    }
+  },
+
+  "paletas": [
+    {"id": "molde-filme", "nome": "Papel, tinta e laranja", "origem": "molde de filme (moldes/filme-pagina)", "cores": ["#EFEBE4", "#171614", "#FF5B2E"]},
+    {"id": "motor-neutro", "nome": "Verde e preto", "origem": "tema `neutro` do motor de reels", "cores": ["#2bf06b", "#0a0a0a", "#141414", "#ffffff", "#ff3b30"]},
+    {"id": "motor-exemplo", "nome": "Pêssego e café", "origem": "tema `exemplo` do motor de reels", "cores": ["#F0A47F", "#21140F", "#2b1c16", "#FBF8F5", "#E0714F"]}
+  ],
+
+  "estilos": [
+    {
+      "id": "reels-fala",
+      "area": "video",
+      "tipo": "modelo",
+      "caminho": ["claude", "after"],
+      "nome": "Reels com pessoa falando",
+      "resumo": "Legenda palavra por palavra, texto em tela cheia nas frases fortes, box com a pessoa em cartão, cortes de respiro, efeitos de som e música que abaixa na fala.",
+      "quando": "Vídeo cru de alguém falando para a câmera: reels, anúncio, corte de podcast.",
+      "diferenca": "Só com o Claude sai tudo o que é legenda, texto, box e som, medido antes de chegar em você. Com o After entram a palavra atrás da pessoa com recorte fino, o quadro estendido e o foco de lente.",
+      "manual": "<plugin>/skills/editar-video/references/reels.md",
+      "molde": "<oficina>/src/v4 (peças em <oficina>/KIT.md)",
+      "paleta": "motor-neutro",
+      "previa": {"imagem": "previas/reels-fala.jpg", "video": "previas/reels-fala.mp4", "legenda": "Trecho de 4 s de um reels do autor, editado só com o Claude."}
+    },
+    {
+      "id": "filme-pagina",
+      "area": "video",
+      "tipo": "modelo",
+      "caminho": ["claude"],
+      "nome": "Filme de motion tipográfico",
+      "resumo": "Tipografia grande, chips e formas chapadas num mundo só. A câmera viaja com o pico em cima da batida, corta pico com pico e entra no elemento.",
+      "quando": "Manifesto, anúncio animado, abertura ou vinheta sem pessoa, quando não há After ou a pressa é grande.",
+      "diferenca": "É o filme que o Claude faz sozinho. O mesmo exemplo existe montado no After (modelo ao lado) para você comparar.",
+      "manual": "<plugin>/skills/editar-video/references/filme-motion.md",
+      "molde": "<oficina>/moldes/filme-pagina",
+      "paleta": "molde-filme",
+      "previa": {"imagem": "previas/filme-pagina.jpg", "video": "previas/filme-pagina.mp4", "legenda": "Exemplo que vem no pacote, 11 s, renderizado pelo molde sem After."}
+    },
+    {
+      "id": "filme-after",
+      "area": "video",
+      "tipo": "modelo",
+      "caminho": ["after"],
+      "nome": "Filme de motion no After, por script",
+      "resumo": "O mesmo exemplo de 11 s nasce como projeto .aep: câmera de dois nulos com curva em toda chave, textos nativos, pronto para receber os seus efeitos.",
+      "quando": "Filme de marca ou produto em que o acabamento importa e você quer o projeto aberto para ajustar à mão.",
+      "diferenca": "Mesmo roteiro e mesma câmera do filme em página, com lente, desfoque e efeitos do After.",
+      "manual": "<plugin>/skills/editar-video/references/after.md",
+      "molde": "<oficina>/moldes/after",
+      "paleta": "molde-filme"
+    },
+    {
+      "id": "colagem-papel",
+      "area": "video",
+      "tipo": "modelo",
+      "caminho": ["after"],
+      "nome": "Colagem de papel, história narrada",
+      "resumo": "História real contada por voz num mundo de papel impresso em camadas: a câmera pousa e desliza, a pessoa é um recorte que ferve, o texto mora na cena e a troca de ambiente passa atrás de um papel rente à lente.",
+      "quando": "História de marca, de tecnologia ou de uma pessoa, no formato explicativo de documentário curto.",
+      "diferenca": "Só existe no After. Pede também imagem gerada para as cenas e uma voz de narração.",
+      "manual": "<plugin>/skills/editar-video/references/estilos/colagem-historia.md",
+      "molde": "<oficina>/moldes/colagem-historia",
+      "veja": ["ref-vox", "ref-textura", "ref-stories-vox"],
+      "previa": {"imagem": "previas/colagem-papel.jpg", "video": "previas/colagem-papel.mp4", "legenda": "Trecho de 3 s de um filme do autor neste estilo. A marca do cliente não aparece."}
+    },
+    {
+      "id": "motion-produto",
+      "area": "video",
+      "tipo": "modelo",
+      "caminho": ["after"],
+      "nome": "Motion de produto: interface, orbe e morph",
+      "resumo": "Filme vertical de marca ou produto sem pessoa. Um protagonista que nunca para (bola, orbe, pílula), o mesmo elemento virando ponto, cartão e tela, a câmera entrando nas aberturas e a interface real do produto.",
+      "quando": "Apresentar um produto digital, uma função ou a marca em 9:16.",
+      "diferenca": "Montado no After por script. A versão só com o Claude é o filme tipográfico, sem o morph e sem a luz.",
+      "manual": "<plugin>/skills/editar-video/references/estilos/saas-interface.md",
+      "molde": "<oficina>/moldes/after",
+      "veja": ["ref-motion-ui"],
+      "previa": {"imagem": "previas/motion-produto.jpg", "video": "previas/motion-produto.mp4", "legenda": "Trecho de 7 s de um filme horizontal do autor neste estilo. A marca do cliente não aparece."}
+    },
+    {
+      "id": "ref-vox",
+      "area": "video",
+      "tipo": "referencia",
+      "caminho": ["after"],
+      "levaA": "colagem-papel",
+      "nome": "Vox style: explicativo de revista",
+      "resumo": "Colagem de revista em papel, o narrador apontando com marca-texto, seta e círculo à mão, 8 a 12 quadros por segundo sem desfoque e corte seco no pico.",
+      "manual": "<oficina>/referencias/vox-style/ANALISE.md",
+      "origem": [{"nome": "Motion Nerds: How To Make A Vox Style Video", "url": "https://www.youtube.com/watch?v=qum1ttEUPcE"}, {"nome": "Bart_VFX: I recreated Vox Editing Style", "url": "https://www.youtube.com/watch?v=hkuX84lHDa8"}, {"nome": "Motion Street: Create Better Motion Graphics Like Vox", "url": "https://www.youtube.com/watch?v=mVhEb-4nnhQ"}, {"nome": "Vane Motion: How to Animate like MagnatesMedia", "url": "https://www.youtube.com/watch?v=me3sFZCXxlg"}, {"nome": "Denys Zhylin: como a Vox trata matéria de jornal", "url": "https://www.youtube.com/watch?v=6ur5We2V_fM"}, {"nome": "Chris Moran: o corte no pico da curva", "url": "https://www.youtube.com/watch?v=KtEgj5hMEUk"}, {"nome": "How I Made This Vox-Style Animation in After Effects", "url": "https://www.youtube.com/watch?v=30qXDNYWzzs"}]
+    },
+    {
+      "id": "ref-documentario-arquivo",
+      "area": "video",
+      "tipo": "referencia",
+      "caminho": ["after"],
+      "nome": "Documentário de arquivo em corte rápido",
+      "resumo": "84 s em 16:9 com narração: 110 planos de foto e jornal reais, o corte seguindo a palavra, serifa itálica misturada com sem serifa pesada, cada número em tela própria e um plano final de 11 s sem narrador.",
+      "manual": "<oficina>/referencias/hex-madoff/ANALISE.md",
+      "origem": [{"nome": "Hex Creatives: Bernie Madoff", "url": "https://www.instagram.com/p/DeGwAnTCJqI/"}],
+      "diferenca": "Montado no After. O gargalo é o acervo: pede muitas fotos e vídeos reais da pessoa, e os direitos pesam em anúncio pago."
+    },
+    {
+      "id": "ref-textura",
+      "area": "video",
+      "tipo": "referencia",
+      "caminho": ["after"],
+      "levaA": "colagem-papel",
+      "nome": "Textura de impresso e passagem por objeto",
+      "resumo": "Colagem 2,5D debaixo de papel, retícula presa à tela e grão. Toda troca de cena fica escondida atrás de um objeto que passa perto da lente.",
+      "manual": "<oficina>/referencias/historias-textura/ANALISE.md",
+      "origem": [{"nome": "Ayman: Cairo nos anos 1940", "url": "https://www.instagram.com/p/DbqvQrPTPIS/"}, {"nome": "Rohan Patil: a fábrica dos irmãos Dassler", "url": "https://www.instagram.com/p/DYmppO4PvrW/"}, {"nome": "Paul Salibe Jr.: 3 ways to upgrade your textures", "url": "https://www.instagram.com/p/Dd_6CNmJjjx/"}]
+    },
+    {
+      "id": "ref-stories-vox",
+      "area": "video",
+      "tipo": "referencia",
+      "caminho": ["after"],
+      "levaA": "colagem-papel",
+      "nome": "Historinha vertical no estilo Vox",
+      "resumo": "A colagem de papel em 9:16 para stories: recorte com contorno, textura de revista e o que muda de composição quando a tela é em pé.",
+      "manual": "<oficina>/referencias/stories-916/ANALISE.md",
+      "origem": [{"nome": "sanji.chien: animação Vox", "url": "https://www.instagram.com/p/DeJ_gTHs-FB/"}, {"nome": "Lucas Mariano para a Vox: Epigenetics", "url": "https://www.behance.net/gallery/176695925"}]
+    },
+    {
+      "id": "ref-quadro-estendido",
+      "area": "video",
+      "tipo": "referencia",
+      "caminho": ["after"],
+      "levaA": "reels-fala",
+      "nome": "Reels com quadro estendido e palavra atrás da pessoa",
+      "resumo": "A pessoa fica menor e o cenário continua em volta. A palavra-chave gigante passa atrás dela, a legenda vem em cacho com uma palavra grande brilhando, e a luz troca por trecho.",
+      "manual": "<oficina>/referencias/reels-preenchimento/ANALISE.md",
+      "origem": [{"nome": "Raw / Edited (portfólio de editor)", "url": "https://www.instagram.com/p/DeC-xCeMrS6/"}, {"nome": "Before / After (podcast)", "url": "https://www.instagram.com/p/DaFaIEGIFvx/"}]
+    },
+    {
+      "id": "ref-insercao-lente",
+      "area": "video",
+      "tipo": "referencia",
+      "caminho": ["after"],
+      "levaA": "reels-fala",
+      "nome": "Reels com inserção de lente",
+      "resumo": "Aberração cromática pequena nos textos, animação com quique bem suave, desfoque de lente na ida para a inserção e textura no fundo.",
+      "manual": "<oficina>/referencias/ig-DdLz5qjo4dZ/ANALISE.md",
+      "origem": [{"nome": "max.vfx: antes e depois", "url": "https://www.instagram.com/p/DdLz5qjo4dZ/"}]
+    },
+    {
+      "id": "ref-motion-ui",
+      "area": "video",
+      "tipo": "referencia",
+      "caminho": ["after"],
+      "levaA": "motion-produto",
+      "nome": "Motion de interface com locução",
+      "resumo": "A fala dita a imagem: a palavra dita vira a tela no quadro dela, a tela nunca congela e toda troca nasce de uma forma da cena anterior.",
+      "manual": "<oficina>/referencias/otocriativo/ESTUDO.md",
+      "origem": [{"nome": "OtoCriativo: CENDAP e Open Manager", "url": "https://www.otocriativo.com.br/#/projeto/cendap"}]
+    },
+    {
+      "id": "ref-plano-unico",
+      "area": "video",
+      "tipo": "referencia",
+      "caminho": ["claude", "after"],
+      "nome": "Plano único gerado: uma ideia que se entende sem som",
+      "resumo": "6 s, um plano só, sem corte: um caminhão escrito \"YOUR BUSINESS\" tombando e outro que chega e endireita. A graça é a imagem que dispensa legenda.",
+      "diferenca": "A cena é gerada por IA (gasta crédito do conector de geração que você usar). A montagem e o som são da oficina.",
+      "manual": "<oficina>/referencias/ig-DcCElnbM0uq/ANALISE.md",
+      "origem": [{"nome": "deepstudio_creative: YOUR BUSINESS", "url": "https://www.instagram.com/reel/DcCElnbM0uq/"}]
+    },
+    {
+      "id": "ref-som-anuncio",
+      "area": "video",
+      "tipo": "referencia",
+      "caminho": ["claude", "after"],
+      "nome": "Som de anúncio: música conhecida trocada na virada",
+      "resumo": "Referência de som, não de imagem. Duas músicas conhecidas, trocadas na virada da história com um golpe grave por cima, o drop caindo quando o produto aparece e a montagem cortando na batida.",
+      "manual": "<oficina>/referencias/ads-alexzad0/ESTUDO-SOM-CORTEX.md"
+    },
+    {
+      "id": "carrossel-historia",
+      "area": "arte",
+      "tipo": "modelo",
+      "nome": "Carrossel de história com virada",
+      "resumo": "12 telas numa composição larga fatiada em páginas: uma história real de tecnologia que termina na oferta, com capa de impacto.",
+      "quando": "Conteúdo de Instagram que conta uma história e vende no fim.",
+      "manual": "<plugin>/skills/carrossel/references/historia.md",
+      "molde": "<carrossel>/motor (receitas em <carrossel>/RECEITAS-CAPA.md)"
+    },
+    {
+      "id": "carrossel-valor",
+      "area": "arte",
+      "tipo": "modelo",
+      "nome": "Carrossel panorâmico de valor",
+      "resumo": "Lista, mitos, passos ou linha do tempo no mesmo sistema panorâmico: o desenho atravessa a emenda entre uma página e a outra.",
+      "quando": "Conteúdo de valor para salvar e compartilhar.",
+      "manual": "<carrossel>/README.md",
+      "molde": "<carrossel>/motor"
+    },
+    {
+      "id": "ref-estatua-tecnologia",
+      "area": "arte",
+      "tipo": "referencia",
+      "nome": "O antigo segurando o novo",
+      "resumo": "A tese inteira numa imagem: estátua clássica com um objeto de tecnologia na mão, e a manchete atravessando o sujeito.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/tenex-estatua-e-tecnologia.md",
+      "origem": [{"nome": "Tenex", "url": "https://www.tenex.co/"}]
+    },
+    {
+      "id": "ref-id-cor-unica",
+      "area": "arte",
+      "tipo": "referencia",
+      "nome": "Identidade de pertencimento em uma cor",
+      "resumo": "Preto e uma cor chapada, um símbolo que cabe num botão e a marca provada em crachá, cordão e selo de quem faz parte.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/ids-cracha-cor-unica.md",
+      "origem": [{"nome": "Pin 968203619900827700", "url": "https://br.pinterest.com/pin/968203619900827700/"}, {"nome": "Pin 640285272051153120", "url": "https://br.pinterest.com/pin/640285272051153120/"}, {"nome": "Pin 1114359501573876588", "url": "https://br.pinterest.com/pin/1114359501573876588/"}]
+    },
+    {
+      "id": "ref-moda-editorial",
+      "area": "arte",
+      "tipo": "referencia",
+      "nome": "Moda editorial sem caixa",
+      "resumo": "Uma margem só, bloco de cor que a figura estoura por cima e tipografia de display medida a pixel.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/moda-editorial-sem-caixa.md"
+    },
+    {
+      "id": "ref-logo-movimento",
+      "area": "arte",
+      "tipo": "referencia",
+      "nome": "Logo com um gesto de movimento",
+      "resumo": "Símbolo simples com um gesto embutido (cauda que afina, corte, seta que nasce da forma) e nome que troca de tipografia no meio da palavra.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/logos-em-movimento.md"
+    },
+    {
+      "id": "ref-fintech-mobile",
+      "area": "arte",
+      "tipo": "referencia",
+      "nome": "Tela de aplicativo premium em uma cor",
+      "resumo": "Uma cor dona da tela, número-herói com os decimais rebaixados e transações com o logo da marca.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/fintech-mobile-premium.md"
+    },
+    {
+      "id": "ref-fluxo-de-nos",
+      "area": "pagina",
+      "tipo": "referencia",
+      "nome": "O diagrama explica o produto",
+      "resumo": "O grafo de nós substitui a lista de funções: linha cheia é fluxo, tracejada é capacidade. Ninguém precisa ler para entender.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/n8n-fluxo-de-nos.md",
+      "origem": [{"nome": "n8n", "url": "https://n8n.io/"}]
+    },
+    {
+      "id": "ref-tese-na-imagem",
+      "area": "pagina",
+      "tipo": "referencia",
+      "nome": "Uma tese visual carregando o site",
+      "resumo": "Seis seções em cima de uma imagem só (o antigo segurando o novo), com contorno que vira foto ao passar o mouse.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/tenex-estatua-e-tecnologia.md",
+      "origem": [{"nome": "Tenex", "url": "https://www.tenex.co/"}]
+    },
+    {
+      "id": "ref-objeto-no-scroll",
+      "area": "pagina",
+      "tipo": "referencia",
+      "nome": "Um objeto transformado pela rolagem",
+      "resumo": "Um objeto só, transformado de ponta a ponta pela rolagem e reversível. O texto entra como legenda.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/nomada-cabeca-que-vira-fibras.md",
+      "origem": [{"nome": "Vídeo curto da referência", "url": "https://www.youtube.com/shorts/gVxN-F22N6o"}]
+    },
+    {
+      "id": "ref-produto-desmontado",
+      "area": "pagina",
+      "tipo": "referencia",
+      "nome": "Produto que se desmonta na rolagem",
+      "resumo": "O produto gira, se desmonta e a página troca de cor a cada capítulo, com etiqueta e número fixos ao lado.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/drip-garrafa-desmontada-no-scroll.md"
+    },
+    {
+      "id": "ref-filmes-em-ponte",
+      "area": "pagina",
+      "tipo": "referencia",
+      "nome": "Um objeto atravessando as cenas",
+      "resumo": "O mesmo objeto atravessa oito cenas de estilos diferentes. Cada troca é uma ponte: zoom pelo centro dele e dissolve, nunca corte.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/pear-no-filmes-em-ponte.md",
+      "origem": [{"nome": "Pear", "url": "https://pear.no/"}]
+    },
+    {
+      "id": "ref-particulas",
+      "area": "pagina",
+      "tipo": "referencia",
+      "nome": "Partículas que viram objeto",
+      "resumo": "A mesma nuvem de partículas vira garrafa, globo, lâmpada e corrente. A matéria é uma, o objeto muda com a rolagem.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/heidelberg-ccus-particulas-que-viram-objeto.md",
+      "origem": [{"nome": "Heidelberg Materials CCUS", "url": "https://ccus.heidelbergmaterials.com/en/"}]
+    },
+    {
+      "id": "ref-superficie",
+      "area": "pagina",
+      "tipo": "referencia",
+      "nome": "Sistema de superfície disciplinado",
+      "resumo": "Sem tese visual, e mesmo assim parece cara: fundo tingido, cartão claro, sombra curta e o acento em três lugares só, em onze seções.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/leadster-whatsapp-suite.md",
+      "origem": [{"nome": "Leadster WhatsApp Suite", "url": "https://leadster.com.br/whatsapp-suite/"}]
+    },
+    {
+      "id": "ref-cards-na-rolagem",
+      "area": "pagina",
+      "tipo": "referencia",
+      "nome": "Cards que atravessam a página",
+      "resumo": "Site claro em que os mesmos cards atravessam a página pela rolagem até cair numa pasta com abas.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/pallet-ross.md",
+      "origem": [{"nome": "Pallet Ross (vídeo)", "url": "https://br.pinterest.com/pin/893331276096299450/"}]
+    },
+    {
+      "id": "ref-evento-foto-real",
+      "area": "pagina",
+      "tipo": "referencia",
+      "nome": "Evento que existe em um segundo",
+      "resumo": "A foto real da sala cheia faz o evento existir de cara, com as datas na primeira dobra.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/delta-board-imersao.md",
+      "origem": [{"nome": "Delta Board", "url": "https://www.deltaacademy.com.br/delta-board"}]
+    },
+    {
+      "id": "ref-cracha-3d",
+      "area": "pagina",
+      "tipo": "referencia",
+      "nome": "Inscrição que vira crachá",
+      "resumo": "A inscrição vira um crachá com o nome da pessoa, pendurado num cordão e arrastável, que ela compartilha.",
+      "manual": "<plugin>/skills/gosto-design/references/acervo/vercel-ship-cracha-3d.md",
+      "origem": [{"nome": "Vercel: o crachá 3D do evento", "url": "https://vercel.com/blog/building-an-interactive-3d-event-badge-with-react-three-fiber"}]
+    }
+  ]
+}

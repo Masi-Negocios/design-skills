@@ -17,3 +17,15 @@ emoji, logos de empresas, plugins do After Effects e os modelos de IA que alguma
 
 As regras e os estudos citam sites, vídeos, marcas e produtos de terceiros como referência de estudo. Os nomes e as
 marcas pertencem aos respectivos donos.
+
+## Referências de estilo
+
+O catálogo `plugins/design-skills/estilos/estilos.json` e as análises em `oficina/video/referencias/` e
+`skills/gosto-design/references/acervo/` citam vídeos e sites de terceiros como referência de estudo. Nenhum desses
+vídeos, imagens ou sites vem no pacote: o catálogo traz só o nome, a análise escrita pelo autor do pacote e o link para
+o original, que pertence a quem publicou e pode sair do ar. O mesmo vale para o que o Claude busca na internet na hora
+do pedido: ele mostra o link, não copia o material.
+
+Os trechos em `plugins/design-skills/estilos/previas/` (`reels-fala`, `colagem-papel` e `motion-produto`) são de vídeos
+do autor do pacote, cortados onde a marca do cliente não aparece. `filme-pagina` é o exemplo do pacote, renderizado
+pelo molde.

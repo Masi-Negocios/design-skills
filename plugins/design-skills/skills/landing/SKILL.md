@@ -15,6 +15,10 @@ decide o que a marca diz sobre si: isso é `marca` (cliente) e `estudio` (projet
 **Ordem de leitura antes da primeira seção:** `gosto-design` → `marca` do cliente →
 esta skill → `references/acervo.md` para achar a LP irmã que já passou.
 
+**Direção visual:** se a ficha da marca ainda não tem o bloco "Escolhas de estilo" para landing, a skill
+`escolher-estilo` mostra as referências de página já estudadas, pergunta tom, cor e paleta e guarda a escolha. Com o
+bloco salvo, use o que está lá sem perguntar de novo.
+
 ## Onde está cada coisa
 
 | Preciso de… | Arquivo |

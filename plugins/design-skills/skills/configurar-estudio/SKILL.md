@@ -10,7 +10,7 @@ atualizações. Esta skill monta esse lado, uma vez:
 
 | lugar | o que é | onde |
 |---|---|---|
-| `<casa>` | fichas de marca, leis próprias, acervo de referências, `config.json` | `~/.claude/design-skills/` |
+| `<casa>` | fichas de marca, leis próprias, acervo de referências, escolhas de estilo, `config.json` | `~/.claude/design-skills/` |
 | `<oficina>` | a oficina de vídeo: motor, regras, moldes, e os projetos, sons e músicas de quem usa | pasta que a pessoa escolhe (padrão `~/oficina-video`) |
 | `<carrossel>` | a oficina de carrossel: motor e receitas | pasta que a pessoa escolhe (padrão `~/oficina-carrossel`) |
 | `<entregas>` / `<salvos>` | para onde o vídeo pronto é copiado | `config.json` |
@@ -46,8 +46,9 @@ na linha "Design Skills" do início da sessão ou na chave `plugin` de `~/.claud
      e `ffmpeg -version | head -1`. No Mac, ofereça `.venv/bin/python bin/sons-do-mac.py` (biblioteca inicial de sons
      com os que já vêm no sistema).
    - carrossel: `ls <carrossel>/motor` e leia para ela o `LEIA-ME-PRIMEIRO.md` em duas linhas.
-5. **Feche com o próximo passo**, um só: cadastrar a primeira marca (skill `marca`: copiar `_modelo.md` e preencher com
-   material real) ou já mandar o primeiro trabalho. Para ver tudo o que vem no pacote: "testar as design skills".
+5. **Feche com o próximo passo**, um só: escolher o estilo da primeira marca (skill `escolher-estilo`: mostra os
+   modelos e as referências, explica os dois jeitos de fazer vídeo, pergunta tom, padrão da marca, cor e paleta, e grava
+   na ficha) ou já mandar o primeiro trabalho. Para ver tudo o que vem no pacote: "testar as design skills".
 
 ## Atualizar
 
@@ -62,8 +63,8 @@ O plugin liga quatro ganchos sozinho. Se ela quiser desligar, é no `config.json
 
 | gancho | o que faz | desligar |
 |---|---|---|
-| início da sessão | informa ao Claude onde ficam a casa e as oficinas | (não gasta nada relevante) |
-| pedido de vídeo | lembra de abrir as regras inteiras, medir a câmera e chamar o revisor antes de mostrar | `"gancho_video": false` |
+| início da sessão | informa ao Claude onde ficam a casa e as oficinas e qual estilo está salvo | (não gasta nada relevante) |
+| pedido de vídeo | lembra do caminho e do estilo escolhidos, de abrir as regras inteiras, medir a câmera e chamar o revisor antes de mostrar | `"gancho_video": false` |
 | fim de sessão com interface | pede uma passada para registrar o que a pessoa aprovou ou reprovou | `"aprendizado": false` |
 
 ## Complementos que valem instalar (de terceiros, cada um com a sua licença)

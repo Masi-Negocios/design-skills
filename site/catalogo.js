@@ -1,5 +1,5 @@
 // Gerado por scripts/gerar.py a partir de catalogo.json. Não edite à mão.
-export const VERSAO = "1.0.0";
+export const VERSAO = "1.1.0";
 export const AREAS = ["Começar", "Design e páginas", "Marca e estratégia", "Vídeo", "Social"];
 export const SKILLS = [
   {
@@ -9,6 +9,15 @@ export const SKILLS = [
     "icone": "wrench",
     "paraQue": "Prepara as suas pastas (marcas, leis, acervo) e instala a oficina de vídeo com tudo o que ela precisa.",
     "exemplo": "Configurar o estúdio.",
+    "onde": "Claude Code"
+  },
+  {
+    "id": "escolher-estilo",
+    "nome": "Escolher o estilo",
+    "area": "Começar",
+    "icone": "palette",
+    "paraQue": "Na hora do pedido, mostra na conversa referências para você escolher (as do pacote e outras buscadas na internet), explica os dois jeitos de fazer vídeo, pergunta tom, cor e paleta e guarda a escolha da sua marca.",
+    "exemplo": "Me mostra umas referências de vídeo.",
     "onde": "Claude Code"
   },
   {

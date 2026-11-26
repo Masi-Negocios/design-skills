@@ -8,7 +8,9 @@ description: Carrossel de Instagram no sistema panorâmico — carrossel de HIST
 Oficina: `<carrossel>/` (o caminho real está na chave `oficina_carrossel` de `~/.claude/design-skills/config.json`; o
 `README.md` de lá tem o sistema panorâmico). Rodar tudo de lá. O motor vem no pacote; a biblioteca de imagens
 (capa molde, estátuas, colunas, texturas) e as peças são de cada marca: monte a sua em `<carrossel>/assets/` seguindo
-as receitas. Onde o texto fala da marca de exemplo, vale a ficha da SUA marca (skill `marca`).
+as receitas. Onde o texto fala da marca de exemplo, vale a ficha da SUA marca (skill `marca`). Marca sem o bloco
+"Escolhas de estilo" para arte: skill `escolher-estilo` antes do primeiro carrossel (mostra os modelos, pergunta
+tom, cor e paleta, e guarda).
 Render: `node motor/render.mjs <peca>` · visualizador: `cd saida && python3 -m http.server 5790` →
 `http://127.0.0.1:5790/ver.html`.
 

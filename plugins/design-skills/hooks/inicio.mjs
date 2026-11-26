@@ -1,7 +1,7 @@
 // inicio.mjs — SessionStart: diz ao Claude onde fica cada coisa e, nas primeiras sessões, avisa que falta configurar.
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { PLUGIN, CASA, CONFIG, config, existe, contexto } from './comum.mjs';
+import { PLUGIN, CASA, CONFIG, config, existe, contexto, escolhas, CAMINHO } from './comum.mjs';
 
 const c = config();
 const lista = (dir, re) => { try { return readdirSync(dir).filter((n) => re.test(n)); } catch { return []; } };
@@ -21,11 +21,16 @@ if (!c.configurado) {
 if (c.plugin !== PLUGIN) { try { writeFileSync(CONFIG, JSON.stringify({ ...c, plugin: PLUGIN }, null, 2) + '\n'); } catch {} }
 const marcas = lista(join(CASA, 'marcas'), /^[^_].*\.md$/).map((n) => n.replace(/\.md$/, ''));
 const leis = lista(join(CASA, 'leis'), /\.md$/);
+const salvas = escolhas();
 const linhas = [
   `Design Skills: <plugin> = ${PLUGIN} · <casa> = ${CASA}`,
   existe(c.oficina_video) ? `<oficina> (vídeo) = ${c.oficina_video}` : 'oficina de vídeo: não instalada (skill configurar-estudio)',
   existe(c.oficina_carrossel) ? `<carrossel> = ${c.oficina_carrossel}` : null,
   c.entregas ? `<entregas> = ${c.entregas}${c.salvos ? ` · <salvos> = ${c.salvos}` : ''}` : null,
   `marcas com ficha: ${marcas.length ? marcas.join(', ') : 'nenhuma ainda'} · leis próprias: ${leis.length ? leis.join(', ') : 'nenhuma ainda'}`,
+  salvas.length
+    ? `estilo salvo (bloco "Escolhas de estilo" da ficha; usar sem perguntar de novo, "trocar o estilo" muda): ${salvas.map((x) => x.texto).join(' | ')}`
+    : 'estilo ainda não escolhido: antes do primeiro vídeo, arte, carrossel ou landing, skill escolher-estilo (mostra as referências, pergunta tom, padrão da marca, cor e paleta, e guarda)',
+  c.caminho_video ? `caminho de vídeo desta máquina: ${CAMINHO[c.caminho_video] || c.caminho_video}` : null,
 ].filter(Boolean);
 contexto('SessionStart', linhas.join('\n'));

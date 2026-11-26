@@ -27,6 +27,22 @@ chave e antes de dar opinião sobre um vídeo:
 4. Medir antes de mostrar: gráfico de velocidade, `parado.py`, tiras de cada corte, lado a lado com a referência.
 5. Na resposta, dizer quais regras foram abertas e quais agentes rodaram.
 
+## Antes de tudo: o caminho e o estilo de quem pediu
+
+Dois jeitos de fazer vídeo aqui. **Com o After Effects** o acabamento é melhor: o `.aep` nasce de um script e fica
+aberto para mexer. **Só com o Claude** é mais fácil e mais rápido (motor de reels e filme em página, renderizados sem
+nada da Adobe), e o resultado sai um pouco diferente: mais gráfico, sem lente e sem efeito de plugin. Quem decide é a
+pessoa, uma vez, na skill `escolher-estilo`, que também mostra as referências e guarda o estilo, o tom e a paleta na
+ficha da marca (bloco "Escolhas de estilo" em `~/.claude/design-skills/marcas/<slug>.md`; o caminho fica na chave
+`caminho_video` do `config.json`).
+
+- Marca sem esse bloco para vídeo: rodar `escolher-estilo` antes do primeiro vídeo. Com o bloco: usar o que está
+  salvo, dizer em uma linha qual é, e ler o manual e a análise que ele aponta.
+- Caminho `claude`: nada de script no After. Vale a coluna "sem After" (motor v4 e `<oficina>/moldes/filme-pagina/`).
+  Pedido que só existe no After (colagem de papel, motion de produto): dizer antes o que se perde e qual modelo
+  chega mais perto. Nunca prometer acabamento de After por este caminho.
+- Caminho `after`: vale a regra zero de `references/after.md` (o After é de quem usa: não rodar script com ele em uso).
+
 ## 1. Que trabalho é este
 
 | chegou | é | regras (ler ANTES, inteiras) | como fazer |
@@ -50,6 +66,9 @@ estilo tem o seu manual (ler inteiro antes de planejar) e um projeto aprovado qu
 | **colagem de papel (historinha narrada)** | história real contada por voz, 16:9, papel impresso 2,5D, "Vox style" | `references/estilos/colagem-historia.md` | `<oficina>/moldes/colagem-historia/` |
 | **motion SaaS** | marca/produto sem pessoa, interface, bola/orbe, morph, 9:16 | `references/estilos/saas-interface.md` | `<oficina>/moldes/after/` |
 | **reels com pessoa falando** | vídeo cru dele ou de cliente | `references/reels.md` + `<oficina>/referencias/reels-preenchimento/ANALISE.md` | os seus em `<oficina>/projetos/` |
+
+A lista inteira, com os modelos, as referências já estudadas, as prévias e os links, é o catálogo
+`<plugin>/estilos/estilos.json`, que a skill `escolher-estilo` mostra para a pessoa escolher.
 
 Estilo novo que ele aprovar ganha o próprio arquivo em `references/estilos/` (o que deu certo com números, o que foi
 reprovado com a frase dele) e uma linha aqui. Câmera e transição de um estilo não migram para o outro sem ele pedir.

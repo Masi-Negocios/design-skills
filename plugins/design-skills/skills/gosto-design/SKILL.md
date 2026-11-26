@@ -37,6 +37,7 @@ decidem *como a tela é montada*.
 | como uma lei nova entra aqui | `references/protocolo.md` |
 | landings reais já dissecadas | `references/acervo/INDICE.md` (base) e `~/.claude/design-skills/acervo/` (as suas) |
 | as leis de quem usa (valem acima da base) | `~/.claude/design-skills/leis/*.md` |
+| o estilo que a pessoa escolheu para a marca (referência, tom, cor, paleta) | bloco "Escolhas de estilo" de `~/.claude/design-skills/marcas/<slug>.md` (skill `escolher-estilo`) |
 
 ---
 

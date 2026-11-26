@@ -22,6 +22,7 @@
         <a href="#skills">Skills</a>
         <a href="#aprende">Como aprende</a>
         <a href="#video">Vídeo</a>
+        <a href="#estilos">Estilos</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
       <div class="nav-fim"><a class="botao botao-lima botao-p" href="#instalar">Instalar</a></div>
@@ -97,8 +98,9 @@
           <p class="camada-rotulo">Vem no pacote</p>
           <h3>A base</h3>
           <pre class="arvore" aria-label="Pastas do plugin"><b>design-skills/</b>
-  skills/          as 12 skills
-  agents/          os 18 agentes
+  skills/          as <span data-n="skills">13</span> skills
+  agents/          os <span data-n="agentes">18</span> agentes
+  estilos/         modelos e referências
   oficina/video/   motor, moldes e regras
   hooks/           os três ganchos</pre>
           <p>Atualiza quando sai versão nova. Você nunca edita.</p>
@@ -110,6 +112,7 @@
   marcas/          a ficha de cada marca sua
   leis/            o que você aprovou ou reprovou
   acervo/          as referências que você dissecou
+  escolhas.json    o estilo de cada marca
   config.json      onde fica cada oficina</pre>
           <p>Sobrevive a toda atualização. Vale acima da base.</p>
         </article>
@@ -138,6 +141,27 @@
           <p>Sons, músicas e plugins pagos do After, porque são de terceiros. O motor sintetiza os efeitos e, no Mac, um comando monta uma biblioteca inicial com os sons do sistema.</p>
         </div>
       </div>
+    </section>
+
+    <!-- Estilos: os dois jeitos de fazer vídeo e os modelos prontos, lidos do catálogo de estilos do pacote. -->
+    <section class="bloco bloco-cinza" id="estilos">
+      <div class="cabeca revela">
+        <p class="rotulo">Estilos prontos</p>
+        <h2>Você aponta a referência. O Claude guarda a escolha.</h2>
+        <p class="apoio">Na hora do pedido, o Claude mostra na conversa algumas referências para aquele trabalho: as que o pacote já estudou e outras que ele busca na internet. Você aponta uma, diz o tom, a cor e a paleta, e ele grava na ficha da marca. Do segundo trabalho em diante, ele já sabe.</p>
+      </div>
+      <div class="vias-topo revela">
+        <h3>Vídeo sai de dois jeitos</h3>
+        <p id="vias-resumo"></p>
+      </div>
+      <div id="vias" class="vias"></div>
+      <div class="modelos-topo revela">
+        <h3>Os modelos que vêm no pacote</h3>
+        <p>Cada um tem molde ou manual lá dentro. As amostras são trechos curtos de vídeos feitos com eles.</p>
+      </div>
+      <div id="amostras" class="amostras"></div>
+      <div id="modelos" class="modelos"></div>
+      <p class="estilos-mais revela" id="estilos-mais"></p>
     </section>
 
     <!-- A conversão: instalar. O botão do topo e o da navegação caem aqui. -->
@@ -177,7 +201,7 @@
       <div class="faq">
         <details class="revela"><summary>Preciso saber programar?</summary><p>Não. Você escreve o pedido em português e o Claude Code faz. Ajuda saber abrir o terminal para colar os dois comandos da instalação.</p></details>
         <details class="revela"><summary>Posso mudar as regras?</summary><p>Pode e deve. As regras que vêm são o gosto de quem fez o pacote. As suas ficam em <code>~/.claude/design-skills/leis/</code> e, na oficina de vídeo, em <code>MINHAS-REGRAS.md</code>. Na leitura, a sua vale acima da base.</p></details>
-        <details class="revela"><summary>Funciona sem o After Effects?</summary><p>Funciona. Reels com pessoa falando e filme de motion em página saem sem After. O After entra só se você pedir o projeto montado por script.</p></details>
+        <details class="revela"><summary>Funciona sem o After Effects?</summary><p>Funciona. São dois jeitos. Com o After o acabamento é melhor, e o projeto fica aberto para você mexer. Só com o Claude é mais fácil: reels com pessoa falando e filme de motion saem sem nada da Adobe, com um resultado um pouco diferente, mais gráfico. Você escolhe na primeira vez e pode trocar depois.</p></details>
         <details class="revela"><summary>Gera imagem e vídeo com IA?</summary><p>As skills sabem montar o prompt e as referências, e usam o conector de geração que você tiver ligado. Geração gasta crédito seu, então o Claude diz o custo e pede antes.</p></details>
         <details class="revela"><summary>De quem são os nomes citados nas regras?</summary><p>Clientes e pessoas foram trocados por rótulos, como “cliente de IA” e “o apresentador”. As datas e as frases são reais.</p></details>
         <details class="revela"><summary>Como eu desligo os lembretes automáticos?</summary><p>No arquivo <code>~/.claude/design-skills/config.json</code>: <code>"gancho_video": false</code> desliga o lembrete de vídeo e <code>"aprendizado": false</code> desliga o registro no fim da sessão.</p></details>

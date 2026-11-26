@@ -50,6 +50,8 @@ Tudo o que é seu fica aqui, fora do plugin, e por isso sobrevive a toda atualiz
 - `leis/*.md`          o que VOCÊ aprovou ou reprovou. Mesmo nome dos arquivos da base (`composicao.md`, `anti-slop.md`,
                        `movimento.md`, `fontes.md`, `entrega.md`). Valem acima da base do pacote.
 - `acervo/`            as referências que você mandou dissecar (skill `dissecar-referencia`).
+- `escolhas.json`      o estilo, o tom e a paleta que você escolheu para cada marca (skill `escolher-estilo`); o mesmo
+                       conteúdo vai no bloco "Escolhas de estilo" da ficha da marca. `estilos.json` são as SUAS referências.
 - `config.json`        onde fica cada oficina e as pastas de entrega. Para desligar os ganchos:
                        `"gancho_video": false` e `"aprendizado": false`.
 TXT
@@ -119,4 +121,4 @@ c.configurado = c.configurado || new Date().toISOString().slice(0, 10);
 fs.writeFileSync(e.CONFIG, JSON.stringify(c, null, 2) + "\n");
 console.log("✓ " + e.CONFIG); console.log(JSON.stringify(c, null, 2));'
 echo
-echo "Pronto. No Claude Code, peça: \"testar as design skills\" para ver o que tem, ou já mande o trabalho."
+echo "Pronto. No Claude Code, peça: \"testar as design skills\" para ver o que tem, \"quero ver os estilos\" para escolher a referência e a paleta da sua marca, ou já mande o trabalho."

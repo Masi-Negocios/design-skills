@@ -665,6 +665,16 @@ Som completo em `REGRAS-SOM.md`. Resumo:
     0,3 s; fala baixa engana o VAD). Conferir retranscrevendo o pronto em pedaços (a 1ª janela de 30 s às vezes alucina) e ler
     a legenda: nome próprio que o Whisper erra ("fator" = podcast) vai num dicionário de troca. Molde:
     `apresentacoes-cliente/_depoimentos/cortar.py` + `verificar.py`.
+173b. **Depoimento que abre com gancho** (26/11, Paulo: "o que ele fala no final, que é o resultado dele, vai ser no começo do
+    vídeo. A gente faz aquela jogadinha de fazer como se fosse um gancho mesmo… é só cortar a parte, fazer só esse comecinho e um
+    vídeo normal depois"). Só a frase do resultado na frente ("Eu simplesmente dobrei meu faturamento em seis meses", sem o "Ah,"),
+    com a jogadinha do gancho (regra 104 e REGRAS-SOM 29b: VCR leve subindo, voz de fita, riser dele com o pico no quadro da volta),
+    e depois o vídeo aprovado INTEIRO, sem tirar a frase do lugar dela (regra 82). A etiqueta do nome entra quando ele se apresenta.
+    Bordas do gancho medidas no envelope de 10 ms, não no Whisper (ele marcava o fim do "Ah," 0,1 s antes de a voz acabar).
+    Armadilha medida: o `loudnorm` de uma passada, com a frase forte na frente, derruba 6 dB a apresentação que vem depois; o corpo
+    passa sozinho pela cadeia e a voz do gancho é recortada desse corpo já tratado. VCR sem After: `gancho.py` (mesma receita e
+    texturas do `corte.jsx`, linhas a 7% em cena clara para bater com a medida do podcast). Molde:
+    `apresentacoes-cliente/_depoimentos/gancho.py <id> <pasta de trabalho> <saida.mp4> --linhas 0.07 --grao 0.012`.
 174. **Foto de painel sem faixa escura na borda** (13/11: "essas bordas pretas, preciso arrumar"). Teto ou coluna escura na borda
     da foto vira "borda preta" dentro do painel da tela dividida. Antes de usar, medir as bordas (média < 32 numa faixa > 4% da
     altura) e trocar a foto (a "mentoria" com teto preto saiu; entrou "palco") ou recortar sem cortar cabeça.

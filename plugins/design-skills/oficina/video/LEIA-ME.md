@@ -21,6 +21,11 @@ ficam como origem da regra. Os moldes que vêm estão em `moldes/`.
 
 ## Dois caminhos: sem After e com After
 
+Com o After Effects o acabamento é melhor: o projeto nasce de um script e fica aberto para você mexer. Sem o After, o
+Claude monta e renderiza sozinho, o que é mais fácil e mais rápido, e o resultado sai um pouco diferente: mais gráfico,
+sem lente e sem efeito de plugin. Você escolhe uma vez, na skill `escolher-estilo` ("quero ver os estilos"), que também
+mostra os modelos prontos e as referências já estudadas e guarda a escolha, e pode trocar quando quiser.
+
 | o que você quer | sem After Effects | com After Effects |
 |---|---|---|
 | reels ou anúncio com pessoa falando | **motor v4**: legenda palavra a palavra, texto, box, cortes de respiro, sound design, música com ducking (`bin/preparar.py` → `bin/fazer.py`) | motor de reels por script (regras em `ae/REGRAS-AE.md`) |

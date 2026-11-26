@@ -1,6 +1,7 @@
 // Design Skills: monta o catálogo a partir de catalogo.js (gerado de catalogo.json), liga os botões de copiar
 // e revela as seções na rolagem. Sem dependência e sem laço de fundo.
 import { VERSAO, AREAS, SKILLS, AGENTES } from "./catalogo.js";
+import { CAMINHOS, AREAS_ESTILO, MODELOS, REFERENCIAS } from "./estilos.js";
 
 const el = (tag, cls, texto) => {
   const n = document.createElement(tag);
@@ -46,6 +47,56 @@ for (const t of AGENTES) {
   time.append(nome, el("p", null, para), el("code", null, t.nomes.join(" · ")));
   agentes.append(time);
 }
+
+// estilos: os dois jeitos de fazer vídeo, o filme de exemplo e a régua dos modelos, tudo lido do catálogo de estilos
+const etiqueta = (via) => el("span", "via-tag via-" + via, via === "after" ? "After Effects" : "Só com o Claude");
+document.getElementById("vias-resumo").textContent = CAMINHOS.resumo.replace("Dá para fazer vídeo de dois jeitos. ", "");
+const vias = document.getElementById("vias");
+for (const via of ["after", "claude"]) {
+  const c = CAMINHOS[via], cartao = el("article", "via revela"), dl = el("dl");
+  for (const [rotulo, texto] of [["O que sai", c.sai], ["Precisa", c.precisa], ["Limite", c.limite]]) {
+    const linha = el("div"); linha.append(el("dt", null, rotulo), el("dd", null, texto)); dl.append(linha);
+  }
+  cartao.append(el("h4", null, c.nome), el("p", "via-quem", c.paraQuem), dl);
+  vias.append(cartao);
+}
+// as amostras: todo modelo que tem vídeo de prévia vira um cartão; os outros ficam na régua abaixo
+const comAmostra = MODELOS.filter((m) => m.previa && m.previa.video);
+const amostras = document.getElementById("amostras");
+for (const m of comAmostra) {
+  const cartao = el("article", "amostra revela"), midia = el("div", "amostra-midia"), v = el("video");
+  v.src = m.previa.video; if (m.previa.imagem) v.poster = m.previa.imagem;
+  v.controls = true; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata";
+  v.setAttribute("aria-label", "Prévia: " + m.nome);
+  v.addEventListener("loadedmetadata", () => { if (v.videoHeight > v.videoWidth) midia.classList.add("em-pe"); });
+  midia.append(v);
+  const txt = el("div", "amostra-texto"), tags = el("p", "via-tags");
+  (m.caminho || []).forEach((c) => tags.append(etiqueta(c)));
+  txt.append(tags, el("h4", null, m.nome), el("p", null, m.resumo));
+  if (m.previa.legenda) txt.append(el("p", "amostra-nota", m.previa.legenda));
+  cartao.append(midia, txt);
+  amostras.append(cartao);
+}
+const modelos = document.getElementById("modelos");
+for (const area of AREAS_ESTILO) {
+  const itens = MODELOS.filter((m) => m.area === area.id && !comAmostra.includes(m));
+  if (!itens.length) continue;
+  const bloco = el("section", "area revela");
+  bloco.append(el("h4", "area-nome", area.nome));
+  const lista = el("div", "area-lista");
+  for (const m of itens) {
+    const linha = el("article", "modelo"), cab = el("div"), tags = el("p", "via-tags");
+    (m.caminho || []).forEach((c) => tags.append(etiqueta(c)));
+    cab.append(el("h4", null, m.nome)); if (tags.childNodes.length) cab.append(tags);
+    linha.append(cab, el("p", null, m.resumo));
+    lista.append(linha);
+  }
+  bloco.append(lista);
+  modelos.append(bloco);
+}
+const nRefs = Object.values(REFERENCIAS).reduce((s, n) => s + n, 0);
+document.getElementById("estilos-mais").textContent =
+  `E mais ${nRefs} referências já estudadas: ${REFERENCIAS.video} de vídeo, ${REFERENCIAS.arte} de arte e ${REFERENCIAS.pagina} de página, cada uma com a análise escrita e o link do original. Se nenhuma servir, o Claude busca outras na internet na hora, ou você manda a sua.`;
 
 // copiar: o botão confirma e volta sozinho
 for (const b of document.querySelectorAll("[data-copiar]")) {
