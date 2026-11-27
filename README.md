@@ -112,13 +112,17 @@ After, contas de geração de imagem e voz, e os projetos e o material de client
 
 ## Ganchos
 
-O plugin liga três comportamentos automáticos. Os dois últimos desligam em `~/.claude/design-skills/config.json`.
+O plugin liga quatro comportamentos automáticos. Os três últimos desligam em `~/.claude/design-skills/config.json`.
 
 | quando | o que faz | desligar |
 |---|---|---|
 | início da sessão | informa ao Claude onde ficam as suas pastas e oficinas e qual estilo está salvo | |
 | pedido de vídeo | lembra do caminho e do estilo escolhidos, de abrir as regras inteiras, medir a câmera e chamar o revisor antes de mostrar | `"gancho_video": false` |
 | fim de sessão com interface | registra o que você aprovou ou reprovou | `"aprendizado": false` |
+| início da sessão, uma vez por dia | olha no GitHub se saiu versão nova e, se saiu, o Claude avisa e pergunta se você quer atualizar | `"avisar_atualizacao": false` |
+
+A checagem de versão só lê um arquivo público deste repositório. Não envia nada seu, espera no máximo 2 segundos e, sem
+internet, fica quieta.
 
 ## Complementos de terceiros
 
@@ -141,8 +145,19 @@ A lista comentada está em [`docs/COMPLEMENTOS.md`](docs/COMPLEMENTOS.md).
    dois catálogos mente).
 4. `claude plugin validate .`
 
-Quem já tem instalado atualiza com `claude plugin update design-skills@design-skills` e roda "configurar o estúdio" de
-novo para atualizar a oficina.
+## Como a atualização chega
+
+O plugin fica copiado no seu computador: o Claude não busca as skills no GitHub a cada uso. Versão nova chega de três jeitos:
+
+- **Sozinha**, quando o auto-update do marketplace está ligado. Para quem adicionou pelo app do Claude ele já vem ligado.
+  Para quem adicionou pelo terminal vem desligado: no Claude Code, `/plugin` › **Marketplaces** › `design-skills` › ligar o
+  auto-update. Com ele ligado, o Claude Code atualiza ao abrir a sessão.
+- **Pelo aviso**: uma vez por dia o plugin confere se saiu versão nova. Se saiu, o Claude avisa no começo da conversa e
+  pergunta se você quer atualizar.
+- **Na mão**: `claude plugin update design-skills@design-skills`.
+
+Depois de atualizar, rode `/reload-plugins` (ou abra o Claude Code de novo) e, se a oficina de vídeo já estava instalada,
+peça "configurar o estúdio" de novo para atualizar a oficina. O que é seu, em `~/.claude/design-skills/`, não muda.
 
 ## Sobre os nomes
 

@@ -1,5 +1,5 @@
 // Gerado por scripts/gerar.py a partir de catalogo.json. Não edite à mão.
-export const VERSAO = "1.1.1";
+export const VERSAO = "1.2.0";
 export const AREAS = ["Começar", "Design e páginas", "Marca e estratégia", "Vídeo", "Social"];
 export const SKILLS = [
   {

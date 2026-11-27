@@ -1,19 +1,21 @@
 // inicio.mjs — SessionStart: diz ao Claude onde fica cada coisa e, nas primeiras sessões, avisa que falta configurar.
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { PLUGIN, CASA, CONFIG, config, existe, contexto, escolhas, CAMINHO } from './comum.mjs';
+import { PLUGIN, CASA, CONFIG, config, existe, contexto, escolhas, CAMINHO, atualizacao, textoAtualizacao } from './comum.mjs';
 
 const c = config();
 const lista = (dir, re) => { try { return readdirSync(dir).filter((n) => re.test(n)); } catch { return []; } };
+const nova = await atualizacao();                       // versão nova no GitHub? (uma checagem por dia; quieto se não der)
+const comAviso = (texto) => (nova ? `${texto}\n${textoAtualizacao(nova)}` : texto);
 
 if (!c.configurado) {
   // ainda não rodou o configurar-estudio: lembra nas três primeiras sessões e depois fica quieto
   let n = 0;
   const marca = join(CASA, 'primeiro-uso.json');
   try { n = JSON.parse(readFileSync(marca, 'utf8')).vezes || 0; } catch {}
-  if (n >= 3) process.exit(0);
+  if (n >= 3) { if (nova) contexto('SessionStart', textoAtualizacao(nova)); process.exit(0); }
   try { mkdirSync(CASA, { recursive: true }); writeFileSync(marca, JSON.stringify({ vezes: n + 1 })); } catch {}
-  contexto('SessionStart', `Design Skills instalado (plugin em ${PLUGIN}) e ainda sem configurar. Só se o pedido desta sessão for de design, página, marca, carrossel ou vídeo: comece a resposta com duas linhas dizendo que as Design Skills estão instaladas, que "testar as design skills" mostra tudo o que vem no pacote (skill boas-vindas) e que "configurar o estúdio" prepara as pastas e a oficina de vídeo em uns minutos (skill configurar-estudio). Depois siga com o pedido. Em qualquer outro assunto, ignore esta linha.`);
+  contexto('SessionStart', comAviso(`Design Skills instalado (plugin em ${PLUGIN}) e ainda sem configurar. Só se o pedido desta sessão for de design, página, marca, carrossel ou vídeo: comece a resposta com duas linhas dizendo que as Design Skills estão instaladas, que "testar as design skills" mostra tudo o que vem no pacote (skill boas-vindas) e que "configurar o estúdio" prepara as pastas e a oficina de vídeo em uns minutos (skill configurar-estudio). Depois siga com o pedido. Em qualquer outro assunto, ignore esta linha.`));
   process.exit(0);
 }
 
@@ -33,4 +35,4 @@ const linhas = [
     : 'estilo ainda não escolhido: antes do primeiro vídeo, arte, carrossel ou landing, skill escolher-estilo (mostra as referências, pergunta tom, padrão da marca, cor e paleta, e guarda)',
   c.caminho_video ? `caminho de vídeo desta máquina: ${CAMINHO[c.caminho_video] || c.caminho_video}` : null,
 ].filter(Boolean);
-contexto('SessionStart', linhas.join('\n'));
+contexto('SessionStart', comAviso(linhas.join('\n')));

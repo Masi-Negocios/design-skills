@@ -1,5 +1,5 @@
 {
-  "description": "Design Skills: informa os caminhos no início da sessão, lembra as regras em pedido de vídeo e destila o que a sessão ensinou sobre interface",
+  "description": "Design Skills: informa os caminhos no início da sessão e avisa quando sai versão nova, lembra as regras em pedido de vídeo e destila o que a sessão ensinou sobre interface",
   "hooks": {
     "SessionStart": [
       { "hooks": [ { "type": "command", "command": "command -v node >/dev/null 2>&1 && node \"${CLAUDE_PLUGIN_ROOT}/hooks/inicio.mjs\" || true", "timeout": 5 } ] }
